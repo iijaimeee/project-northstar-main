@@ -422,6 +422,8 @@
           <span id="sub-count-label">Showing 0 entries</span>
           <span class="font-mono">Sync ID: PECC-MBL-2026-SUB</span>
         </div>
+
+        <div id="sub-pagination" class="px-4 py-3 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
       </div>
     </section>
 
@@ -485,6 +487,8 @@
             <tbody id="inv-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
           </table>
         </div>
+
+        <div id="inv-pagination" class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
       </div>
     </section>
 
@@ -808,6 +812,9 @@
 
     let activeSubmittalView = "all";
     let activeInventoryView = "catalog";
+    let submittalPage = 1;
+    let inventoryPage = 1;
+    const MAX_TABLE_ROWS = 5;
 
     function showToast(message, type = "info") {
       const container = document.getElementById("toast-container");
@@ -1032,6 +1039,43 @@
       return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800"><span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>${status || "Open"}</span>`;
     }
 
+    function renderPaginationBar(containerId, totalItems, currentPage, onPageFnName) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+
+      const totalPages = Math.max(1, Math.ceil(totalItems / MAX_TABLE_ROWS));
+      const safePage = Math.min(Math.max(1, currentPage), totalPages);
+      const startIdx = totalItems === 0 ? 0 : (safePage - 1) * MAX_TABLE_ROWS + 1;
+      const endIdx = Math.min(safePage * MAX_TABLE_ROWS, totalItems);
+
+      el.innerHTML = `
+        <span class="font-mono text-slate-500">
+          Page <strong class="text-slate-800">${safePage}</strong> of <strong class="text-slate-800">${totalPages}</strong>
+          ${totalItems > 0 ? `· Items ${startIdx}–${endIdx} of ${totalItems}` : ""}
+        </span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" ${safePage <= 1 ? "disabled" : ""} onclick="${onPageFnName}(${safePage - 1})"
+            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+            ← Prev
+          </button>
+          <button type="button" ${safePage >= totalPages ? "disabled" : ""} onclick="${onPageFnName}(${safePage + 1})"
+            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+            Next →
+          </button>
+        </div>
+      `;
+    }
+
+    function setSubmittalPage(page) {
+      submittalPage = Math.max(1, page);
+      renderSubmittalTable();
+    }
+
+    function setInventoryPage(page) {
+      inventoryPage = Math.max(1, page);
+      renderInventoryTable();
+    }
+
     function renderSubmittalKpis() {
       const total = submittalLogs.length;
       const approved = submittalLogs.filter(s => /approv|closed/i.test(s.status)).length;
@@ -1056,6 +1100,7 @@
 
     function setSubmittalView(view) {
       activeSubmittalView = view;
+      submittalPage = 1;
       document.querySelectorAll(".sub-tab-btn").forEach(btn => {
         const isActive = btn.dataset.subView === view;
         btn.className = isActive
@@ -1078,8 +1123,14 @@
         return matchesView && matchesSearch;
       });
 
+      const totalPages = Math.max(1, Math.ceil(filtered.length / MAX_TABLE_ROWS));
+      if (submittalPage > totalPages) submittalPage = totalPages;
+
+      const start = (submittalPage - 1) * MAX_TABLE_ROWS;
+      const displayed = filtered.slice(start, start + MAX_TABLE_ROWS);
       const tbody = document.getElementById("submittal-table-body");
-      if (filtered.length === 0) {
+
+      if (displayed.length === 0) {
         tbody.innerHTML = `
           <tr>
             <td colspan="7" class="py-8 text-center text-sm text-slate-500">
@@ -1088,7 +1139,7 @@
           </tr>
         `;
       } else {
-        tbody.innerHTML = filtered.map(row => `
+        tbody.innerHTML = displayed.map(row => `
           <tr class="hover:bg-slate-50/90 transition">
             <td class="py-3.5 px-4 font-mono font-semibold text-xs text-navy-900 whitespace-nowrap">${row.ref}</td>
             <td class="py-3.5 px-4 whitespace-nowrap">
@@ -1103,7 +1154,8 @@
         `).join("");
       }
 
-      document.getElementById("sub-count-label").textContent = `Showing ${filtered.length} of ${submittalLogs.length} submittal records`;
+      document.getElementById("sub-count-label").textContent = `Showing ${displayed.length} of ${filtered.length} matching submittal records`;
+      renderPaginationBar("sub-pagination", filtered.length, submittalPage, "setSubmittalPage");
     }
 
     function getSubmittalApiUrl() {
@@ -1164,6 +1216,7 @@
 
         const matched = normalizeSubmittalPayload(payload);
         if (matched) {
+          submittalPage = 1;
           setBadgeStyle("sub-live-badge", `Live Synced • ${nowLabel}`, "live");
           document.getElementById("sub-sync-meta").textContent = `Live submittal data synced at ${nowLabel} (${submittalLogs.length} records).`;
           if (notify) showToast("Live submittal dashboard synced from Google Sheets.", "success");
@@ -1215,6 +1268,7 @@
 
     function setInventoryView(view) {
       activeInventoryView = view;
+      inventoryPage = 1;
       document.querySelectorAll(".inv-tab-btn").forEach(btn => {
         const isActive = btn.dataset.invView === view;
         btn.className = isActive
@@ -1237,6 +1291,11 @@
           i.pkg.toLowerCase().includes(q)
         );
 
+        const totalPages = Math.max(1, Math.ceil(rows.length / MAX_TABLE_ROWS));
+        if (inventoryPage > totalPages) inventoryPage = totalPages;
+        const start = (inventoryPage - 1) * MAX_TABLE_ROWS;
+        const displayed = rows.slice(start, start + MAX_TABLE_ROWS);
+
         thead.innerHTML = `
           <tr>
             <th class="py-3.5 px-4">Item Code</th>
@@ -1248,12 +1307,13 @@
           </tr>
         `;
 
-        if (!rows.length) {
+        if (!displayed.length) {
           tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-sm text-slate-500">No ${activeInventoryView === "low-stock" ? "low stock alerts" : "catalog line items"} match your filter.</td></tr>`;
+          renderPaginationBar("inv-pagination", 0, 1, "setInventoryPage");
           return;
         }
 
-        tbody.innerHTML = rows.map(item => {
+        tbody.innerHTML = displayed.map(item => {
           const isLow = item.stock <= item.minStock;
           const statusBadge = isLow
             ? `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">Low Stock Alert</span>`
@@ -1269,6 +1329,8 @@
             </tr>
           `;
         }).join("");
+
+        renderPaginationBar("inv-pagination", rows.length, inventoryPage, "setInventoryPage");
         return;
       }
 
@@ -1283,6 +1345,11 @@
         )
       );
 
+      const totalPages = Math.max(1, Math.ceil(rows.length / MAX_TABLE_ROWS));
+      if (inventoryPage > totalPages) inventoryPage = totalPages;
+      const start = (inventoryPage - 1) * MAX_TABLE_ROWS;
+      const displayed = rows.slice(start, start + MAX_TABLE_ROWS);
+
       thead.innerHTML = `
         <tr>
           <th class="py-3.5 px-4">Request ID</th>
@@ -1294,12 +1361,13 @@
         </tr>
       `;
 
-      if (!rows.length) {
+      if (!displayed.length) {
         tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-sm text-slate-500">No ${targetStatus.toLowerCase()} withdrawals match your filter.</td></tr>`;
+        renderPaginationBar("inv-pagination", 0, 1, "setInventoryPage");
         return;
       }
 
-      tbody.innerHTML = rows.map(w => `
+      tbody.innerHTML = displayed.map(w => `
         <tr class="hover:bg-slate-50 transition">
           <td class="py-3.5 px-4 font-mono font-semibold text-xs text-navy-900 whitespace-nowrap">${w.id}</td>
           <td class="py-3.5 px-4 font-medium text-slate-800"><span class="font-mono text-xs text-slate-500 mr-1.5">${w.code}</span>${w.item}</td>
@@ -1309,6 +1377,8 @@
           <td class="py-3.5 px-4 font-mono text-xs text-slate-500 whitespace-nowrap">${w.date}</td>
         </tr>
       `).join("");
+
+      renderPaginationBar("inv-pagination", rows.length, inventoryPage, "setInventoryPage");
     }
 
     function getWarehouseApiUrl() {
@@ -1414,6 +1484,7 @@
 
         const { foundAny, keys } = normalizeLivePayload(payload);
         if (foundAny) {
+          inventoryPage = 1;
           setBadgeStyle("inv-live-badge", `Live Synced • ${nowLabel}`, "live");
           setSyncMetaText(`Live sheet data synced at ${nowLabel} (${catalogLineItems.length} catalog items, ${withdrawalRequests.length} withdrawals).`);
           if (notify) showToast("Live warehouse data synced from Google Sheets.", "success");
@@ -1436,12 +1507,18 @@
     document.querySelectorAll(".sub-tab-btn").forEach(btn => {
       btn.addEventListener("click", () => setSubmittalView(btn.dataset.subView));
     });
-    document.getElementById("sub-search-input").addEventListener("input", renderSubmittalTable);
+    document.getElementById("sub-search-input").addEventListener("input", () => {
+      submittalPage = 1;
+      renderSubmittalTable();
+    });
 
     document.querySelectorAll(".inv-tab-btn").forEach(btn => {
       btn.addEventListener("click", () => setInventoryView(btn.dataset.invView));
     });
-    document.getElementById("inv-search-input").addEventListener("input", renderInventoryTable);
+    document.getElementById("inv-search-input").addEventListener("input", () => {
+      inventoryPage = 1;
+      renderInventoryTable();
+    });
 
     document.getElementById("mobile-menu-btn").addEventListener("click", () => {
       document.getElementById("mobile-menu").classList.toggle("hidden");
