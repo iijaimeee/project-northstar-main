@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="PEC-logo.png" />
+  <link rel="apple-touch-icon" href="PEC-logo.png" />
   <title>PROJECT NORTHSTAR | Internal Site Operations &amp; Project Controls Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,23 +52,26 @@
         linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
       background-size: 24px 24px;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    .bg-watermark {
+      position: fixed;
+      inset: 0;
+      background-image: url("PEC-logo.png");
+      background-repeat: no-repeat;
+      background-position: center 62%;
+      background-size: min(520px, 65vw);
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 0;
     }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
+    main, footer { position: relative; z-index: 1; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
 </head>
 <body class="bg-light-grid text-slate-900 font-sans antialiased selection:bg-amber-500 selection:text-slate-950">
+  <div class="bg-watermark" aria-hidden="true"></div>
 
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -89,9 +94,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-amber-500 text-navy-950 flex items-center justify-center font-display font-bold text-lg shadow-inner">
-            PN
+          <div class="bg-white rounded-lg px-2 py-1 shadow-inner hidden sm:flex items-center shrink-0">
+            <img src="PECC-Logo-Long.png" alt="Precepts Electro-Tech Construction Corp." class="h-7 w-auto block" />
           </div>
+          <img src="PEC-logo.png" alt="PECC Emblem" class="w-9 h-9 rounded-full bg-white p-0.5 sm:hidden shrink-0 object-contain" />
           <div>
             <div class="flex items-center gap-2">
               <h1 class="font-display font-bold text-base sm:text-lg tracking-tight text-white">
@@ -549,8 +555,8 @@
 
   <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <div class="flex items-center gap-2.5">
-        <span class="w-6 h-6 rounded bg-amber-500 text-navy-950 font-display font-bold flex items-center justify-center text-xs">PN</span>
+      <div class="flex items-center gap-3">
+        <img src="PEC-logo.png" alt="PECC Logo" class="w-7 h-7 rounded-full bg-white p-0.5 object-contain" />
         <span class="text-slate-300 font-semibold">Project Northstar — TECO Industrial Park, Mabalacat, Pampanga</span>
       </div>
       <div class="text-center sm:text-right">
