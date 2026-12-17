@@ -489,7 +489,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold text-amber-600 uppercase tracking-wider">
             <i class="fa-solid fa-warehouse"></i>
             <span>Warehouse &amp; Yard Stock Control</span>
-            <span id="inv-live-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold">Preview Mode</span>
+            <span id="inv-live-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold">Connecting...</span>
           </div>
           <h2 id="inventory-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
             Site Inventories
@@ -502,9 +502,6 @@
         <div class="flex flex-wrap gap-2.5 self-start lg:self-auto">
           <button type="button" id="inv-refresh-btn" onclick="syncLiveInventory(true)" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer">
             <i id="inv-refresh-icon" class="fa-solid fa-rotate text-amber-600"></i> Sync Live
-          </button>
-          <button type="button" onclick="promptWarehouseApiUrl()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-medium text-xs sm:text-sm shadow-xs transition cursor-pointer">
-            <i class="fa-solid fa-link text-amber-400"></i> Set API Link
           </button>
           <a href="https://iijaimeee.github.io/project-northstar-warehouse/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
             <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Full Warehouse Portal
@@ -648,6 +645,8 @@
   </div>
 
   <script>
+    const DEFAULT_WAREHOUSE_API_URL = "https://script.google.com/macros/s/AKfycbxlZI574JijJK9VDFBwrpX6nr2_GQCjfn83Xeg-99Y4VKmPOs_BJwZhlzwKPO5MSr-PYw/exec";
+
     function formatImageUrl(url) {
       const match = String(url || "").match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
       if (match) {
@@ -827,7 +826,6 @@
     ];
 
     let activeInventoryView = "catalog";
-    const INV_API_STORAGE_KEY = "NORTHSTAR_WAREHOUSE_API_URL";
 
     function showToast(message, type = "info") {
       const container = document.getElementById("toast-container");
@@ -1247,108 +1245,78 @@
     function getWarehouseApiUrl() {
       const params = new URLSearchParams(window.location.search);
       const fromQuery = (params.get("api") || "").trim();
-      if (fromQuery) {
-        localStorage.setItem(INV_API_STORAGE_KEY, fromQuery);
-        return fromQuery;
-      }
-      return (localStorage.getItem(INV_API_STORAGE_KEY) || "").trim();
+      return fromQuery || DEFAULT_WAREHOUSE_API_URL.trim();
     }
 
-    function promptWarehouseApiUrl() {
-      const current = getWarehouseApiUrl();
-      const entered = window.prompt(
-        "Paste your Project Northstar Google Apps Script Web App (/exec) URL for live inventory sync:",
-        current
-      );
-      if (entered === null) return;
-      const cleaned = entered.trim();
-      if (cleaned) {
-        localStorage.setItem(INV_API_STORAGE_KEY, cleaned);
-        showToast("Saved live Apps Script API URL. Syncing...", "success");
-        syncLiveInventory(true);
-      } else {
-        localStorage.removeItem(INV_API_STORAGE_KEY);
-        setLiveBadgeState("Preview Mode", "preview");
-        setSyncMetaText("Catalog line items, low stock alerts, and pending or approved withdrawals across PECC active packages.");
-        showToast("Cleared API URL. Showing preview data.", "info");
-        renderInventoryKpis();
-        renderInventoryTable();
+    function pickField(row, keys, fallback = "") {
+      for (const k of keys) {
+        if (row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") {
+          return row[k];
+        }
       }
-    }
-
-    function pickArray(candidates) {
-      for (const c of candidates) {
-        if (Array.isArray(c)) return c;
+      const rowKeys = Object.keys(row || {});
+      for (const k of keys) {
+        const lk = k.toLowerCase();
+        const found = rowKeys.find(rk => rk.toLowerCase().includes(lk));
+        if (found && row[found] !== undefined && row[found] !== null && String(row[found]).trim() !== "") {
+          return row[found];
+        }
       }
-      return null;
+      return fallback;
     }
 
     function normalizeLivePayload(payload) {
-      const roots = [
-        payload,
-        payload && payload.data,
-        payload && payload.state,
-        payload && payload.result,
-        payload && payload.data && payload.data.state
-      ].filter(Boolean);
-
-      const rawCatalog = pickArray(roots.flatMap(r => [
-        r.catalog, r.catalogItems, r.materialCatalog, r.items, r.inventory, r.materials, r.products
-      ]));
-
-      const rawPending = pickArray(roots.flatMap(r => [r.pendingWithdrawals, r.pending])) || [];
-      const rawApproved = pickArray(roots.flatMap(r => [r.approvedWithdrawals, r.approved])) || [];
-
-      const rawWithdrawals = pickArray(roots.flatMap(r => [
-        r.withdrawals, r.withdrawalLogs, r.requests, r.materialRequests, r.transactions
-      ])) || (rawPending.length || rawApproved.length ? [...rawPending, ...rawApproved] : null);
-
       let foundAny = false;
 
-      if (rawCatalog) {
+      if (payload && Array.isArray(payload.inventory)) {
         foundAny = true;
-        catalogLineItems = rawCatalog.map((row, idx) => ({
-          code: String(row.code || row.itemCode || row.sku || row.id || `MAT-${String(idx + 1).padStart(3, "0")}`).trim(),
-          name: String(row.name || row.item || row.material || row.description || row.title || "Catalog Item").trim(),
-          stock: Number(row.stock ?? row.currentStock ?? row.onHand ?? row.balance ?? row.qty ?? row.quantity ?? 0) || 0,
-          minStock: Number(row.minStock ?? row.reorderLevel ?? row.reorderPoint ?? row.minQty ?? row.threshold ?? 0) || 0,
-          unit: String(row.unit || row.uom || "pcs").trim(),
-          pkg: String(row.pkg || row.package || row.allocation || row.zone || "All Packages").trim()
-        }));
+        catalogLineItems = payload.inventory
+          .filter(r => pickField(r, ["Item", "Description", "Material", "Name"], ""))
+          .map((row, idx) => ({
+            code: String(pickField(row, ["Code", "Item Code", "SKU", "ID"], `MAT-${String(idx + 1).padStart(3, "0")}`)).trim(),
+            name: String(pickField(row, ["Item", "Description", "Material", "Name"], "Catalog Item")).trim(),
+            stock: Number(pickField(row, ["Balance", "On-Hand", "Current Stock", "Stock", "Remaining", "Qty"], 0)) || 0,
+            minStock: Number(pickField(row, ["Reorder", "Min", "Threshold", "Minimum"], 0)) || 0,
+            unit: String(pickField(row, ["Unit", "UOM"], "pcs")).trim(),
+            pkg: String(pickField(row, ["Category", "Package", "Pkg"], "General")).trim()
+          }));
       }
 
-      if (rawWithdrawals) {
+      if (payload && Array.isArray(payload.withdrawals)) {
         foundAny = true;
-        const filteredTx = rawWithdrawals.filter(t => {
-          const kind = String(t.type || t.action || t.entryType || t.category || "withdrawal").toLowerCase();
-          return !kind.includes("delivery") && !kind.includes("incoming") && !kind.includes("catalog");
-        });
-        withdrawalRequests = filteredTx.map((row, idx) => {
-          const rawStatus = String(row.status || row.approvalStatus || row.state || "Pending").trim().toLowerCase();
-          const status = rawStatus.includes("approv") || rawStatus.includes("issued") || rawStatus.includes("released") ? "Approved" : "Pending";
-          return {
-            id: String(row.id || row.requestId || row.withdrawalId || row.ref || `WDR-${idx + 1}`).trim(),
-            code: String(row.code || row.itemCode || row.sku || "MAT").trim(),
-            item: String(row.item || row.name || row.material || row.description || "Material Withdrawal").trim(),
-            qty: Number(row.qty ?? row.quantity ?? row.amount ?? 0) || 0,
-            unit: String(row.unit || row.uom || "pcs").trim(),
-            pkg: String(row.pkg || row.package || row.allocation || "CP02").trim(),
-            workFront: String(row.workFront || row.location || row.purpose || row.notes || "Site Operations").trim(),
-            requestedBy: String(row.requestedBy || row.requester || row.by || "Site Team").trim(),
-            approvedBy: String(row.approvedBy || row.approver || row.checkedBy || "PECC Site Control").trim(),
-            date: String(row.date || row.timestamp || row.createdAt || "").slice(0, 10),
-            status
-          };
-        });
+        withdrawalRequests = payload.withdrawals
+          .filter(r => pickField(r, ["Item", "Description", "Material", "Name"], ""))
+          .map((row, idx) => {
+            const rawStatus = String(pickField(row, ["Status", "Approval"], "Pending")).trim().toLowerCase();
+            const status = rawStatus.includes("approv") || rawStatus.includes("released") || rawStatus.includes("issued")
+              ? "Approved"
+              : "Pending";
+            const rawDate = pickField(row, ["Date", "Timestamp", "Created"], "");
+            const dateStr = rawDate ? String(rawDate).slice(0, 10) : "";
+
+            return {
+              id: String(pickField(row, ["ID", "Request ID", "Ref"], `WDR-${row._rowIndex || idx + 1}`)).trim(),
+              code: String(pickField(row, ["Code", "Item Code"], "MAT")).trim(),
+              item: String(pickField(row, ["Item", "Description", "Material"], "Material Withdrawal")).trim(),
+              qty: Number(pickField(row, ["Qty", "Quantity", "Amount"], 0)) || 0,
+              unit: String(pickField(row, ["Unit", "UOM"], "pcs")).trim(),
+              pkg: String(pickField(row, ["Package", "Pkg"], "CP02")).trim(),
+              workFront: String(pickField(row, ["Purpose", "Work Front", "Location", "Remarks"], "Site Operations")).trim(),
+              requestedBy: String(pickField(row, ["Requester", "Requested By"], "Site Team")).trim(),
+              approvedBy: String(pickField(row, ["Approver", "Approved By"], "PECC Site Control")).trim(),
+              date: dateStr,
+              status
+            };
+          });
       }
 
-      return { foundAny, keys: roots.length ? Object.keys(roots[0]) : [] };
+      return { foundAny, keys: payload ? Object.keys(payload) : [] };
     }
 
     async function syncLiveInventory(notify = false) {
       const apiUrl = getWarehouseApiUrl();
       if (!apiUrl) {
-        setLiveBadgeState("Preview Mode — Set API Link", "preview");
+        setLiveBadgeState("Preview Mode", "preview");
         renderInventoryKpis();
         renderInventoryTable();
         return;
@@ -1358,29 +1326,39 @@
       if (icon) icon.classList.add("fa-spin");
 
       try {
-        const sep = apiUrl.includes("?") ? "&" : "?";
-        const res = await fetch(`${apiUrl}${sep}action=getState&_t=${Date.now()}`, { cache: "no-store" });
+        const urlObj = new URL(apiUrl);
+        urlObj.searchParams.set("action", "getPublicSummary");
+        urlObj.searchParams.set("_t", String(Date.now()));
+
+        const res = await fetch(urlObj.toString(), { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const payload = await res.json();
-        const { foundAny, keys } = normalizeLivePayload(payload);
         const nowLabel = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
+        if (payload && (payload.unauthorized === true || payload.ok === false || payload.error)) {
+          const reason = payload.error || "API returned unauthorized.";
+          setLiveBadgeState("Auth Required — Redeploy Code.gs", "warn");
+          setSyncMetaText(`${reason} (${nowLabel})`);
+          if (notify) showToast(reason, "amber");
+          return;
+        }
+
+        const { foundAny, keys } = normalizeLivePayload(payload);
         if (foundAny) {
           setLiveBadgeState(`Live Synced • ${nowLabel}`, "live");
           setSyncMetaText(`Live sheet data synced at ${nowLabel} (${catalogLineItems.length} catalog items, ${withdrawalRequests.length} withdrawals).`);
           if (notify) showToast("Live warehouse data synced from Google Sheets.", "success");
         } else {
           setLiveBadgeState("Connected — Check JSON Keys", "warn");
-          setSyncMetaText(`Connected to API, but top-level keys [${keys.join(", ")}] did not match expected catalog/withdrawal arrays.`);
-          if (notify) showToast(`Connected, but keys [${keys.join(", ")}] need mapping.`, "amber");
+          setSyncMetaText(`Connected, but keys [${keys.join(", ")}] did not match inventory/withdrawals.`);
         }
 
         renderInventoryKpis();
         renderInventoryTable();
       } catch (err) {
         setLiveBadgeState("Sync Retry Needed", "warn");
-        setSyncMetaText(`Could not read live sheet (${err.message}). Check Apps Script Web App access ("Anyone") or click Sync Live.`);
-        if (notify) showToast(`Live sync check failed (${err.message}).`, "amber");
+        setSyncMetaText(`Could not read live sheet (${err.message}).`);
+        if (notify) showToast(`Live sync failed (${err.message}).`, "amber");
       } finally {
         if (icon) icon.classList.remove("fa-spin");
       }
