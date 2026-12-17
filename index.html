@@ -75,10 +75,10 @@
 
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- 1. INTERNAL ACCESS & NAVIGATION HEADER -->
+  <!-- 1. INTERNAL ACCESS & NAVIGATION HEADER (ONE-LINE DESKTOP) -->
   <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur-md border-b border-slate-800 text-white shadow-lg">
     <div class="bg-amber-500/10 border-b border-amber-500/20 px-4 sm:px-6 lg:px-8 py-1.5">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 text-amber-400 font-mono font-medium shrink-0 whitespace-nowrap">
           <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
           <span>PECC INTERNAL TEAM ACCESS ONLY</span>
@@ -91,65 +91,67 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 py-2.5 min-h-[64px]">
-        <div class="flex items-center gap-3 shrink-0">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
+      <div class="flex items-center justify-between gap-2.5 flex-nowrap h-16 overflow-x-auto">
+        <!-- Left: Logo + Title -->
+        <div class="flex items-center gap-2.5 shrink-0">
           <div class="bg-white rounded-lg px-2 py-1 shadow-inner hidden sm:flex items-center shrink-0">
-            <img src="PECC-Logo-Long.png" alt="Precepts Electro-Tech Construction Corp." class="h-7 w-auto block object-contain" />
+            <img src="PECC-Logo-Long.png" alt="Precepts Electro-Tech Construction Corp." class="h-6 w-auto block object-contain" />
           </div>
-          <img src="PEC-logo.png" alt="PECC Emblem" class="w-9 h-9 rounded-full bg-white p-0.5 sm:hidden shrink-0 object-contain" />
-          <div class="flex items-center gap-2 shrink-0">
-            <h1 class="font-display font-bold text-base sm:text-lg tracking-tight text-white whitespace-nowrap">
+          <img src="PEC-logo.png" alt="PECC Emblem" class="w-8 h-8 rounded-full bg-white p-0.5 sm:hidden shrink-0 object-contain" />
+          <div class="flex items-center gap-1.5 shrink-0">
+            <h1 class="font-display font-bold text-sm sm:text-base tracking-tight text-white whitespace-nowrap">
               PROJECT NORTHSTAR
             </h1>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-slate-800 text-amber-400 border border-slate-700 whitespace-nowrap">
+            <span class="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-slate-800 text-amber-400 border border-slate-700 whitespace-nowrap">
               PECC-OPS_2026
             </span>
           </div>
         </div>
 
-        <nav class="hidden lg:flex items-center gap-1 shrink-0">
-          <a href="#overview-aerials" class="px-3 py-2 rounded-lg text-xs xl:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition whitespace-nowrap shrink-0">
-            <i class="fa-solid fa-helicopter text-amber-400 mr-1.5"></i>Site Overview &amp; Aerials
+        <!-- Center: Nav Links -->
+        <nav class="hidden lg:flex items-center gap-0.5 shrink-0">
+          <a href="#overview-aerials" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition whitespace-nowrap shrink-0">
+            <i class="fa-solid fa-helicopter text-amber-400 mr-1"></i>Site Overview
           </a>
-          <a href="#construction-packages" class="px-3 py-2 rounded-lg text-xs xl:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition whitespace-nowrap shrink-0">
-            <i class="fa-solid fa-layer-group text-amber-400 mr-1.5"></i>Construction Packages
+          <a href="#construction-packages" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition whitespace-nowrap shrink-0">
+            <i class="fa-solid fa-layer-group text-amber-400 mr-1"></i>Packages
           </a>
-          <a href="#submittal-logs" class="px-3 py-2 rounded-lg text-xs xl:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition whitespace-nowrap shrink-0">
-            <i class="fa-solid fa-file-signature text-amber-400 mr-1.5"></i>Submittal &amp; RFI/RFA Logs
+          <a href="#submittal-logs" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition whitespace-nowrap shrink-0">
+            <i class="fa-solid fa-file-signature text-amber-400 mr-1"></i>Submittals &amp; Logs
           </a>
-          <a href="https://iijaimeee.github.io/project-northstar-warehouse/" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg text-xs xl:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition whitespace-nowrap shrink-0">
-            <i class="fa-solid fa-boxes-stacked text-amber-400 mr-1.5"></i>Site Inventories <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1 text-slate-400"></i>
+          <a href="https://iijaimeee.github.io/project-northstar-warehouse/" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition whitespace-nowrap shrink-0">
+            <i class="fa-solid fa-boxes-stacked text-amber-400 mr-1"></i>Inventories <i class="fa-solid fa-arrow-up-right-from-square text-[9px] ml-0.5 text-slate-400"></i>
           </a>
         </nav>
 
-        <div class="flex items-center gap-2.5 shrink-0">
-          <!-- Weather + Date & Time Widget: Mabalacat, Pampanga -->
-          <div class="flex items-center gap-2.5 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 shrink-0">
-            <div class="flex items-center gap-2 pr-2.5 border-r border-slate-800 shrink-0">
-              <i id="header-weather-icon" class="fa-solid fa-sun text-amber-400 text-sm"></i>
+        <!-- Right: Weather + Date & Time Widget -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1 shrink-0">
+            <div class="flex items-center gap-1.5 pr-2 border-r border-slate-800 shrink-0">
+              <i id="header-weather-icon" class="fa-solid fa-sun text-amber-400 text-xs"></i>
               <div class="leading-tight">
-                <div class="flex items-baseline gap-1.5 whitespace-nowrap">
-                  <span id="header-weather-temp" class="text-xs font-mono font-bold text-amber-400">32°C</span>
-                  <span id="header-weather-desc" class="text-[11px] text-slate-300">Mostly sunny</span>
+                <div class="flex items-baseline gap-1 whitespace-nowrap">
+                  <span id="header-weather-temp" class="text-[11px] font-mono font-bold text-amber-400">32°C</span>
+                  <span id="header-weather-desc" class="text-[10px] text-slate-300">Mostly sunny</span>
                 </div>
-                <div class="text-[10px] text-slate-400 whitespace-nowrap">
-                  Mabalacat, Pampanga · <span id="header-weather-sub">E 8 mph · 55% RH</span>
+                <div class="text-[9px] text-slate-400 whitespace-nowrap">
+                  Mabalacat · <span id="header-weather-sub">E 8 mph · 55% RH</span>
                 </div>
               </div>
             </div>
             <div class="text-right leading-tight shrink-0">
-              <div id="header-live-time" class="text-xs font-mono font-semibold text-white tabular-nums whitespace-nowrap">
-                11:39:00 AM
+              <div id="header-live-time" class="text-[11px] font-mono font-semibold text-white tabular-nums whitespace-nowrap">
+                11:51:40 AM
               </div>
-              <div id="header-live-date" class="text-[10px] font-mono text-amber-400 whitespace-nowrap">
+              <div id="header-live-date" class="text-[9px] font-mono text-amber-400 whitespace-nowrap">
                 Thu, Dec 17, 2026
               </div>
             </div>
           </div>
 
-          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 focus:outline-none shrink-0">
-            <i class="fa-solid fa-bars text-lg"></i>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 focus:outline-none shrink-0">
+            <i class="fa-solid fa-bars text-base"></i>
           </button>
         </div>
       </div>
@@ -191,11 +193,11 @@
         <!-- Client Logos Showcase -->
         <div class="flex items-center gap-3 shrink-0">
           <div class="bg-white rounded-xl px-3.5 py-2.5 border border-slate-700/60 shadow-md flex flex-col items-center justify-center min-w-[116px]">
-            <img src="MNC LOGO.png" alt="Monde Nissin Logo" class="h-12 w-auto object-contain" />
+            <img src="MNC LOGO.jpg" alt="Monde Nissin Logo" class="h-12 w-auto object-contain" />
             <span class="mt-1 text-[10px] font-semibold text-slate-700 tracking-tight">Monde Nissin</span>
           </div>
           <div class="bg-white rounded-xl px-3.5 py-2.5 border border-slate-700/60 shadow-md flex flex-col items-center justify-center min-w-[116px]">
-            <img src="MMYSC.png" alt="Monde M.Y. San Corporation Logo" class="h-12 w-auto object-contain" />
+            <img src="MMYSC.jpg" alt="Monde M.Y. San Corporation Logo" class="h-12 w-auto object-contain" />
             <span class="mt-1 text-[10px] font-semibold text-slate-700 tracking-tight">Monde M.Y. San Corp.</span>
           </div>
         </div>
@@ -208,8 +210,8 @@
           </div>
           <div>
             <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Packages Active</div>
-            <div class="font-display font-bold text-base sm:text-lg text-white mt-0.5">CP01, CP02, CP09A</div>
-            <div class="text-xs text-emerald-400 mt-1"><i class="fa-solid fa-circle-check mr-1"></i>4 Active Work Fronts</div>
+            <div class="font-display font-bold text-base sm:text-lg text-white mt-0.5">CP01, CP02, CP05, CP06, CP09A, CP13A</div>
+            <div class="text-xs text-emerald-400 mt-1"><i class="fa-solid fa-circle-check mr-1"></i>8 Active Scopes</div>
           </div>
         </div>
 
@@ -220,8 +222,8 @@
           <div class="min-w-0">
             <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Client / Owner</div>
             <div class="flex items-center gap-2 mt-1">
-              <img src="MNC LOGO.png" alt="Monde Nissin" class="h-6 w-6 rounded bg-white p-0.5 object-contain shrink-0" />
-              <img src="MMYSC.png" alt="Monde M.Y. San Corporation" class="h-6 w-6 rounded bg-white p-0.5 object-contain shrink-0" />
+              <img src="MNC LOGO.jpg" alt="Monde Nissin" class="h-6 w-6 rounded bg-white p-0.5 object-contain shrink-0" />
+              <img src="MMYSC.jpg" alt="Monde M.Y. San Corporation" class="h-6 w-6 rounded bg-white p-0.5 object-contain shrink-0" />
               <span class="font-display font-bold text-sm sm:text-base text-white leading-snug">Monde Nissin / Monde M.Y. San</span>
             </div>
             <div class="text-xs text-slate-400 mt-1">Manufacturing &amp; Logistics Hub</div>
@@ -268,28 +270,37 @@
             Aerial Site Progress Gallery
           </h2>
           <p class="text-sm text-slate-600 mt-1">
-            Click any aerial capture to inspect high-resolution site conditions, gridlines, and earthworks progress.
+            Filter by construction package to inspect site progress captures and conditions.
           </p>
         </div>
 
-        <div id="aerial-filters" class="flex flex-wrap gap-2">
-          <button data-zone="all" class="aerial-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-navy-900 text-white shadow-sm transition cursor-pointer">
-            All Zones
+        <div id="aerial-filters" class="flex flex-wrap gap-1.5">
+          <button data-zone="all" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white shadow-sm transition cursor-pointer">
+            All Packages
           </button>
-          <button data-zone="Project Site" class="aerial-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
-            Project Site
+          <button data-zone="CP01" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            CP01
           </button>
-          <button data-zone="Central Distribution Warehouse" class="aerial-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
-            Central Distribution Warehouse
+          <button data-zone="CP02" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            CP02
           </button>
-          <button data-zone="Ancillary Buildings" class="aerial-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
-            Ancillary Buildings
+          <button data-zone="CP02-ADD" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            CP02 Add'l
           </button>
-          <button data-zone="Production Building" class="aerial-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
-            Production Building
+          <button data-zone="CP09A" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            CP09A
           </button>
-          <button data-zone="Packing Building" class="aerial-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
-            Packing Building
+          <button data-zone="CP05" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            CP05
+          </button>
+          <button data-zone="CP06-CDW" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            CP06 (CDW)
+          </button>
+          <button data-zone="CP13A" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            CP13A
+          </button>
+          <button data-zone="CP06-PBS" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            CP06 (Prod. Support)
           </button>
         </div>
       </div>
@@ -299,75 +310,35 @@
 
     <!-- 3. CONSTRUCTION PACKAGES BREAKDOWN -->
     <section id="construction-packages" aria-labelledby="packages-heading" class="space-y-6 pt-4 border-t border-slate-200">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="flex flex-col gap-4">
         <div>
           <div class="flex items-center gap-2 text-xs font-mono font-semibold text-amber-600 uppercase tracking-wider">
             <i class="fa-solid fa-diagram-project"></i>
-            <span>Work Breakdown &amp; Site Assignments</span>
+            <span>Work Breakdown &amp; Progress</span>
           </div>
           <h2 id="packages-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
             Construction Packages Breakdown
           </h2>
           <p class="text-sm text-slate-600 mt-1">
-            Select a contract package tab to view scope deliverables, assigned PECC engineering leads, and schedule links.
+            Select a contract package to view schedule dates, completion progress, and site photo documentation.
           </p>
         </div>
 
         <div role="tablist" class="inline-flex flex-wrap bg-slate-200/80 p-1 rounded-xl border border-slate-300/70 gap-1">
-          <button onclick="selectPackage('CP01')" id="tab-CP01" class="pkg-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold bg-navy-900 text-white shadow transition cursor-pointer">
-            CP01
-          </button>
-          <button onclick="selectPackage('CP02')" id="tab-CP02" class="pkg-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">
-            CP02
-          </button>
-          <button onclick="selectPackage('CP09')" id="tab-CP09" class="pkg-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">
-            CP09A
-          </button>
-          <button onclick="selectPackage('CP13A')" id="tab-CP13A" class="pkg-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">
-            CP13A
-          </button>
+          <button onclick="selectPackage('CP01')" id="tab-CP01" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold bg-navy-900 text-white shadow transition cursor-pointer">CP01</button>
+          <button onclick="selectPackage('CP02')" id="tab-CP02" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP02</button>
+          <button onclick="selectPackage('CP02-ADD')" id="tab-CP02-ADD" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP02 Add'l</button>
+          <button onclick="selectPackage('CP09A')" id="tab-CP09A" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP09A</button>
+          <button onclick="selectPackage('CP05')" id="tab-CP05" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP05</button>
+          <button onclick="selectPackage('CP06-CDW')" id="tab-CP06-CDW" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP06 (CDW)</button>
+          <button onclick="selectPackage('CP13A')" id="tab-CP13A" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP13A</button>
+          <button onclick="selectPackage('CP06-PBS')" id="tab-CP06-PBS" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP06 (Prod. Support)</button>
         </div>
       </div>
 
       <div id="package-detail-panel" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"></div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div onclick="selectPackage('CP01')" class="cursor-pointer bg-white hover:border-amber-500 border border-slate-200 rounded-xl p-4 transition shadow-xs">
-          <div class="flex items-center justify-between">
-            <span class="font-mono font-bold text-sm text-navy-900">CP01</span>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Active • 78%</span>
-          </div>
-          <p class="text-xs font-semibold text-slate-800 mt-2">Site Dev, Earthworks &amp; Substructure</p>
-          <p class="text-[11px] text-slate-500 mt-1">Zone 2 &amp; Zone 3 Backfill, Foundations</p>
-        </div>
-
-        <div onclick="selectPackage('CP02')" class="cursor-pointer bg-white hover:border-amber-500 border border-slate-200 rounded-xl p-4 transition shadow-xs">
-          <div class="flex items-center justify-between">
-            <span class="font-mono font-bold text-sm text-navy-900">CP02</span>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Active • 64%</span>
-          </div>
-          <p class="text-xs font-semibold text-slate-800 mt-2">Production &amp; Packing Building</p>
-          <p class="text-[11px] text-slate-500 mt-1">Superstructure, Slab-on-Grade &amp; Envelope</p>
-        </div>
-
-        <div onclick="selectPackage('CP09')" class="cursor-pointer bg-white hover:border-amber-500 border border-slate-200 rounded-xl p-4 transition shadow-xs">
-          <div class="flex items-center justify-between">
-            <span class="font-mono font-bold text-sm text-navy-900">CP09 / CP09A</span>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Ongoing • 52%</span>
-          </div>
-          <p class="text-xs font-semibold text-slate-800 mt-2">Central Distribution Warehouse</p>
-          <p class="text-[11px] text-slate-500 mt-1">High-Flatness Industrial Slab &amp; Loading Bays</p>
-        </div>
-
-        <div onclick="selectPackage('CP13A')" class="cursor-pointer bg-white hover:border-amber-500 border border-slate-200 rounded-xl p-4 transition shadow-xs">
-          <div class="flex items-center justify-between">
-            <span class="font-mono font-bold text-sm text-navy-900">CP13A</span>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800">Mobilizing • 31%</span>
-          </div>
-          <p class="text-xs font-semibold text-slate-800 mt-2">External Civil &amp; Perimeter Roads</p>
-          <p class="text-[11px] text-slate-500 mt-1">PCCP Roadways, Culverts &amp; Pipe Racks</p>
-        </div>
-      </div>
+      <div id="package-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </section>
 
     <!-- 4. ONLINE SUBMITTAL, RFI & RFA LOGS -->
@@ -728,7 +699,7 @@
         if (typeof cur.weather_code === "number") {
           const info = mapWeatherCode(cur.weather_code);
           if (descEl) descEl.textContent = info.label;
-          if (iconEl) iconEl.className = `fa-solid ${info.icon} text-amber-400 text-sm`;
+          if (iconEl) iconEl.className = `fa-solid ${info.icon} text-amber-400 text-xs`;
         }
         if (subEl) {
           const dir = getWindDir(cur.wind_direction_10m);
@@ -750,8 +721,8 @@
     const aerialPhotos = [
       {
         id: 1,
-        title: "Central Distribution Warehouse (NW Side)",
-        zone: "Central Distribution Warehouse",
+        title: "CP02 — Central Distribution Warehouse (NW Side)",
+        zone: "CP02",
         date: "2026-07-24 • 07:26 AM",
         altitude: "50m AGL",
         desc: "Aerial oblique view from the northwest side showing completed roofing, exterior metal cladding, cantilevered loading bay canopy, and concrete apron paving.",
@@ -759,135 +730,173 @@
       },
       {
         id: 2,
-        title: "Central Distribution Warehouse — Slab-on-Grade Pouring",
-        zone: "Central Distribution Warehouse",
-        date: "2026-12-07 • 04:15 PM",
-        altitude: "95m AGL",
-        desc: "High-bay warehouse footprint showing laser-screeded slab-on-grade bays, vapor barrier installation, and loading dock apron works.",
-        img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80"
-      },
-      {
-        id: 3,
-        title: "Zone 2 — Sub-Base Compaction & Gravel Bedding (GB)",
-        zone: "Project Site",
+        title: "CP01 — Site Grading & Permanent Fence/Gate Works",
+        zone: "CP01",
         date: "2026-12-06 • 10:00 AM",
         altitude: "110m AGL",
-        desc: "Zone 2 earthworks progression featuring compacted selected backfill layers, FDT test stations, and perimeter storm drainage trenching.",
+        desc: "Site grading progress, compacted sub-base layers, and permanent perimeter fence and gate installation.",
         img: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80"
       },
       {
-        id: 4,
-        title: "Zone 3 — Access Roadway & Utility Corridor Excavation",
-        zone: "Ancillary Buildings",
+        id: 3,
+        title: "CP02 Additional Works — Rainwater Harvester Tank",
+        zone: "CP02-ADD",
         date: "2026-12-05 • 02:45 PM",
-        altitude: "130m AGL",
-        desc: "CP13A external civil corridor connecting the main TECO Industrial Park spine road to the Monde M.Y. San logistics gate.",
+        altitude: "85m AGL",
+        desc: "General construction works (CSA&P) for the Rainwater Harvester Tank.",
         img: "https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?auto=format&fit=crop&w=1200&q=80"
       },
       {
+        id: 4,
+        title: "CP09A — Production & Packing Building",
+        zone: "CP09A",
+        date: "2026-12-07 • 04:15 PM",
+        altitude: "95m AGL",
+        desc: "General construction works (CSA&P) for the Production & Packing Building.",
+        img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
         id: 5,
-        title: "Full Site Panorama — TECO Industrial Park Lot Overview",
-        zone: "Production Building",
+        title: "CP05 — Electrical Works (CDW & Support Utilities)",
+        zone: "CP05",
         date: "2026-12-03 • 08:20 AM",
-        altitude: "150m AGL",
-        desc: "Comprehensive site overview capturing batching plant logistics, rebar fabrication yard, and simultaneous CP01/CP02/CP09 operations.",
+        altitude: "120m AGL",
+        desc: "Electrical works covering the Central Distribution Warehouse and support utilities.",
         img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80"
       },
       {
         id: 6,
-        title: "Central Distribution Warehouse — East Dock & Canopy Foundations",
-        zone: "Packing Building",
+        title: "CP06 — Electronics Works (CDW & Support Utilities)",
+        zone: "CP06-CDW",
         date: "2026-12-01 • 03:50 PM",
         altitude: "85m AGL",
-        desc: "Reinforced concrete dock leveler pits and retaining wall formwork progress at the distribution and packing wing.",
+        desc: "Electronics works for the Central Distribution Warehouse and support utilities.",
+        img: "https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        id: 7,
+        title: "CP13A — Electronics Works (Production & Packing)",
+        zone: "CP13A",
+        date: "2026-12-01 • 01:30 PM",
+        altitude: "90m AGL",
+        desc: "Electronics works for the Production & Packing Building.",
+        img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        id: 8,
+        title: "CP06 — Electronics Works (Production Support Structure)",
+        zone: "CP06-PBS",
+        date: "2026-12-01 • 11:00 AM",
+        altitude: "85m AGL",
+        desc: "Electronics works for the Production Building Support Structure.",
         img: "https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1200&q=80"
       }
     ];
 
     const constructionPackages = {
-      CP01: {
+      "CP01": {
         code: "CP01",
-        title: "Site Development, Bulk Earthworks & Substructure Foundations",
-        status: "Active • 78% Complete",
+        label: "CP01",
+        title: "Site Grading and Permanent Fence/Gate Works",
+        dateStarted: "January 03, 2025",
+        targetCompletion: "December 16, 2025",
+        duration: "713 days",
+        progress: "98.00%",
+        progressNum: 98.00,
         statusColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
-        zone: "Zone 2, Zone 3 & Main Building Footprints",
-        summary: "Covers site clearing, bulk excavation, Zone 2 & Zone 3 engineered backfill, gravel bedding (GB), isolated & combined footings, tie beams, and anchor bolt pedestals.",
-        scopeItems: [
-          "Engineered Backfill & Field Density Testing (FDT) across Zone 2 & Zone 3",
-          "Sub-base Gravel Bedding (GB) compaction & termite soil poisoning",
-          "Reinforced Concrete Footings, Pedestals & Anchor Bolt Template Setting",
-          "Underground Storm & Sanitary Main Trunklines"
-        ],
-        leads: [
-          { role: "Construction PM", name: "Engr. Jovito Cabrera Jr.", initials: "JC" },
-          { role: "Project Manager", name: "Engr. Rodel Yongco", initials: "RY" },
-          { role: "Site / Planning Engr.", name: "Engr. James Philip De Leon", initials: "JD" }
-        ],
-        scheduleCode: "PECC-SCH-CP01-REV04",
-        drawingFolder: "7.14 Engineering / CP01-IFC-Structural"
+        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP01+Photo+Template",
+        photoCaption: "Replace src with your CP01 site progress photo."
       },
-      CP02: {
+      "CP02": {
         code: "CP02",
-        title: "Production & Packing Building — Main Superstructure & Slab Works",
-        status: "Active • 64% Complete",
+        label: "CP02",
+        title: "General Construction Works (CSA&P) for Central Distribution Warehouse and Ancillary Buildings",
+        dateStarted: "March 10, 2025",
+        targetCompletion: "January 16, 2027",
+        duration: "678 days",
+        progress: "96.04%",
+        progressNum: 96.04,
         statusColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
-        zone: "Production & Packing Building (Monde Nissin / M.Y. San)",
-        summary: "General construction works for the primary manufacturing and automated packing facility, including heavy-duty slab-on-grade, mezzanine slabs, masonry partitions, and structural steel coordination.",
-        scopeItems: [
-          "Heavy-Duty Fiber & Rebar Reinforced Slab-on-Grade (4,000–4,500 PSI)",
-          "Equipment Foundations, Trench Drains & Hygienic Curbs",
-          "CHB Firewall & Insulated Partition Masonry Works",
-          "Roofing, Cladding & MEPFS Embedded Sleeve Coordination"
-        ],
-        leads: [
-          { role: "Construction PM", name: "Engr. Jovito Cabrera Jr.", initials: "JC" },
-          { role: "Project Manager", name: "Engr. Rodel Yongco", initials: "RY" },
-          { role: "Site / Planning Engr.", name: "Engr. James Philip De Leon", initials: "JD" }
-        ],
-        scheduleCode: "PECC-SCH-CP02-REV03",
-        drawingFolder: "7.14 Engineering / CP02-Prod-Packing"
+        photo: "https://drive.google.com/file/d/1Fo_urbK_3izgY8IP_Nc6_UVv7HCqb_oT/view?usp=sharing",
+        photoCaption: "Central Distribution Warehouse — NW Aerial View."
       },
-      CP09: {
-        code: "CP09 / CP09A",
-        title: "Central Distribution Warehouse & Automated Logistics Bays",
-        status: "Ongoing • 52% Complete",
+      "CP02-ADD": {
+        code: "CP02 Additional Works",
+        label: "CP02 Add'l",
+        title: "General Construction Works (CSA&P) for Rainwater Harvester Tank",
+        dateStarted: "July 25, 2026",
+        targetCompletion: "December 24, 2026",
+        duration: "153 days",
+        progress: "64.85%",
+        progressNum: 64.85,
         statusColor: "bg-amber-100 text-amber-800 border-amber-200",
-        zone: "Central Distribution Warehouse",
-        summary: "Execution of high-flatness super-flat warehouse flooring, hydraulic dock leveler pits, canopy foundations, and warehouse office annex civil works.",
-        scopeItems: [
-          "Super-Flat Laser-Screeded Warehouse Slab-on-Grade (FM2 / FF50)",
-          "24-Bay Loading Dock Leveler Pits & Bumper Foundations",
-          "Armored Construction Joints & Dry-Shake Floor Hardener Application",
-          "Warehouse Dispatch Office & Battery Charging Room Civil Works"
-        ],
-        leads: [
-          { role: "Construction PM", name: "Engr. Jovito Cabrera Jr.", initials: "JC" },
-          { role: "Project Manager", name: "Engr. Rodel Yongco", initials: "RY" },
-          { role: "Site / Planning Engr.", name: "Engr. James Philip De Leon", initials: "JD" }
-        ],
-        scheduleCode: "PECC-SCH-CP09A-REV02",
-        drawingFolder: "7.14 Engineering / CP09-Warehouse"
+        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP02+Additional+Works+Photo",
+        photoCaption: "Replace src with your Rainwater Harvester Tank photo."
       },
-      CP13A: {
+      "CP09A": {
+        code: "CP09A",
+        label: "CP09A",
+        title: "General Construction Works (CSA&P) for Production & Packing Building",
+        dateStarted: "October 21, 2026",
+        targetCompletion: "February 28, 2027",
+        duration: "153 days",
+        progress: "63.18%",
+        progressNum: 63.18,
+        statusColor: "bg-amber-100 text-amber-800 border-amber-200",
+        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP09A+Photo+Template",
+        photoCaption: "Replace src with your CP09A site progress photo."
+      },
+      "CP05": {
+        code: "CP05",
+        label: "CP05",
+        title: "Electrical Works for Central Distribution Warehouse & Support Utilities",
+        dateStarted: "July 10, 2025",
+        targetCompletion: "—",
+        duration: "—",
+        progress: "95%",
+        progressNum: 95.0,
+        statusColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
+        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP05+Electrical+Photo+Template",
+        photoCaption: "Replace src with your CP05 electrical works photo."
+      },
+      "CP06-CDW": {
+        code: "CP06",
+        label: "CP06 (CDW)",
+        title: "Electronics Works for Central Distribution Warehouse & Support Utilities",
+        dateStarted: "July 10, 2025",
+        targetCompletion: "—",
+        duration: "—",
+        progress: "91.14%",
+        progressNum: 91.14,
+        statusColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
+        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP06+CDW+Electronics+Photo",
+        photoCaption: "Replace src with your CP06 CDW electronics photo."
+      },
+      "CP13A": {
         code: "CP13A",
-        title: "External Civil Works, Perimeter Roads, Drainage & Pipe Racks",
-        status: "Mobilizing • 31% Complete",
+        label: "CP13A",
+        title: "Electronics Works for Production & Packing Building",
+        dateStarted: "August 10, 2026",
+        targetCompletion: "—",
+        duration: "—",
+        progress: "27.32%",
+        progressNum: 27.32,
         statusColor: "bg-sky-100 text-sky-800 border-sky-200",
-        zone: "Perimeter & External Site Infrastructure",
-        summary: "Site-wide heavy-duty concrete roadways, truck marshalling yards, box culverts, perimeter security fencing, and external utility pipe rack foundations.",
-        scopeItems: [
-          "Heavy-Duty Portland Cement Concrete Pavement (PCCP) for 40-ft Trailers",
-          "Reinforced Concrete Box Culverts & Retention Pond Outfall",
-          "External Steel Pipe Rack Pedestals & Transformer Pads",
-          "Perimeter Security Wall, Guardhouses & Weighbridge Pit"
-        ],
-        leads: [
-          { role: "Construction PM", name: "Engr. Jovito Cabrera Jr.", initials: "JC" },
-          { role: "Project Manager", name: "Engr. Rodel Yongco", initials: "RY" },
-          { role: "Site / Planning Engr.", name: "Engr. James Philip De Leon", initials: "JD" }
-        ],
-        scheduleCode: "PECC-SCH-CP13A-REV01",
-        drawingFolder: "7.14 Engineering / CP13A-External-Civil"
+        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP13A+Electronics+Photo",
+        photoCaption: "Replace src with your CP13A electronics works photo."
+      },
+      "CP06-PBS": {
+        code: "CP06",
+        label: "CP06 (Prod. Support)",
+        title: "Electronics Works for Production Building Support Structure",
+        dateStarted: "October 20, 2026",
+        targetCompletion: "—",
+        duration: "—",
+        progress: "10.32%",
+        progressNum: 10.32,
+        statusColor: "bg-sky-100 text-sky-800 border-sky-200",
+        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP06+Prod+Support+Photo",
+        photoCaption: "Replace src with your CP06 Production Building Support Structure photo."
       }
     };
 
@@ -1012,6 +1021,30 @@
       document.getElementById("aerial-modal").classList.add("hidden");
     }
 
+    function renderPackageCardsGrid() {
+      const grid = document.getElementById("package-cards-grid");
+      grid.innerHTML = Object.keys(constructionPackages).map(key => {
+        const pkg = constructionPackages[key];
+        return `
+          <div onclick="selectPackage('${key}')" class="cursor-pointer bg-white hover:border-amber-500 border border-slate-200 rounded-xl p-4 transition shadow-xs flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono font-bold text-xs text-navy-900">${pkg.code}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${pkg.statusColor}">${pkg.progress}</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-800 mt-2 line-clamp-2">${pkg.title}</p>
+            </div>
+            <div class="space-y-1.5">
+              <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full bg-amber-500" style="width: ${pkg.progressNum}%"></div>
+              </div>
+              <p class="text-[11px] text-slate-500 font-mono">Started: ${pkg.dateStarted}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function selectPackage(pkgKey) {
       const pkg = constructionPackages[pkgKey];
       if (!pkg) return;
@@ -1026,79 +1059,73 @@
         activeTab.classList.add("bg-navy-900", "text-white", "shadow");
       }
 
+      const photoSrc = formatImageUrl(pkg.photo);
       const panel = document.getElementById("package-detail-panel");
       panel.innerHTML = `
-        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-7 space-y-5">
             <div class="flex flex-wrap items-center gap-3">
               <span class="px-3 py-1 rounded-lg bg-navy-900 text-amber-400 font-mono font-bold text-sm">
                 ${pkg.code}
               </span>
               <span class="px-3 py-1 rounded-full text-xs font-semibold border ${pkg.statusColor}">
-                ${pkg.status}
-              </span>
-              <span class="text-xs font-mono text-slate-500">
-                <i class="fa-solid fa-location-crosshairs text-amber-600 mr-1"></i>${pkg.zone}
+                % Progress (To-date): ${pkg.progress}
               </span>
             </div>
 
-            <div>
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">
-                ${pkg.title}
-              </h3>
-              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                ${pkg.summary}
-              </p>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+              ${pkg.title}
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Date Started</div>
+                <div class="text-sm font-bold text-slate-900 mt-1">${pkg.dateStarted}</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Target Completion</div>
+                <div class="text-sm font-bold text-slate-900 mt-1">${pkg.targetCompletion}</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Duration</div>
+                <div class="text-sm font-bold text-slate-900 mt-1">${pkg.duration}</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500">% Progress (To-date)</div>
+                <div class="text-sm font-bold text-emerald-700 mt-1">${pkg.progress}</div>
+              </div>
             </div>
 
-            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
-              <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-3">
-                Key Scope Deliverables
-              </h4>
-              <ul class="space-y-2.5">
-                ${pkg.scopeItems.map(item => `
-                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
-                    <i class="fa-solid fa-square-check text-amber-500 mt-1 shrink-0"></i>
-                    <span>${item}</span>
-                  </li>
-                `).join("")}
-              </ul>
+            <div class="space-y-1.5 pt-1">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-600">
+                <span>Overall Completion Progress</span>
+                <span class="font-bold text-slate-900">${pkg.progress}</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+                <div class="h-full rounded-full bg-amber-500 transition-all duration-500" style="width: ${pkg.progressNum}%"></div>
+              </div>
             </div>
           </div>
 
-          <div class="lg:col-span-5 flex flex-col justify-between bg-slate-900 text-white rounded-xl p-6 border border-slate-800 space-y-6">
-            <div>
-              <div class="text-xs font-mono uppercase tracking-wider text-amber-400 mb-4">
-                Assigned PECC Project Team
-              </div>
-              <div class="space-y-3.5">
-                ${pkg.leads.map(lead => `
-                  <div class="flex items-center gap-3 bg-slate-800/80 p-3 rounded-xl border border-slate-700/80">
-                    <div class="w-9 h-9 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 font-display font-bold text-xs flex items-center justify-center shrink-0">
-                      ${lead.initials}
-                    </div>
-                    <div>
-                      <div class="text-sm font-semibold text-white">${lead.name}</div>
-                      <div class="text-xs text-slate-400">${lead.role}</div>
-                    </div>
-                  </div>
-                `).join("")}
-              </div>
+          <!-- Right: Photo Template -->
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-xl p-4 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400">
+                <i class="fa-solid fa-camera mr-1.5"></i>Package Site Photo
+              </span>
+              <span class="text-[10px] font-mono text-slate-400">${pkg.code}</span>
             </div>
-
-            <div class="pt-4 border-t border-slate-800 space-y-2.5">
-              <div class="text-xs font-mono uppercase tracking-wider text-slate-400">
-                Package Controls &amp; Drawings
-              </div>
-              <button onclick="triggerExternalLink('Basecamp: ${pkg.drawingFolder}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition cursor-pointer">
-                <span><i class="fa-solid fa-folder-open text-amber-400 mr-2"></i>${pkg.drawingFolder}</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-slate-400"></i>
-              </button>
-              <button onclick="triggerExternalLink('Primavera / MS Project Schedule: ${pkg.scheduleCode}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-950 text-xs font-bold transition cursor-pointer">
-                <span><i class="fa-solid fa-calendar-week mr-2"></i>Baseline &amp; Lookahead (${pkg.scheduleCode})</span>
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </button>
+            <div class="aspect-video w-full rounded-lg overflow-hidden bg-navy-950 border border-slate-700/80">
+              <img
+                src="${photoSrc}"
+                alt="${pkg.code} Site Photo"
+                onerror="this.src='https://placehold.co/800x520/0b1426/f59e0b?text=Photo+Template'"
+                class="w-full h-full object-cover"
+              />
             </div>
+            <p class="text-[11px] text-slate-400">
+              ${pkg.photoCaption}
+            </p>
           </div>
         </div>
       `;
@@ -1483,6 +1510,7 @@
       setInterval(updateHeaderClock, 1000);
       refreshMabalacatHeaderWeather();
       renderAerialGallery("all");
+      renderPackageCardsGrid();
       selectPackage("CP01");
       renderSubmittalTable();
       renderInventoryKpis();
