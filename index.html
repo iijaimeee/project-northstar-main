@@ -120,8 +120,8 @@
           <a href="#submittal-logs" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition whitespace-nowrap shrink-0">
             <i class="fa-solid fa-file-signature text-amber-400 mr-1"></i>Submittals &amp; Logs
           </a>
-          <a href="https://iijaimeee.github.io/project-northstar-warehouse/" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition whitespace-nowrap shrink-0">
-            <i class="fa-solid fa-boxes-stacked text-amber-400 mr-1"></i>Inventories <i class="fa-solid fa-arrow-up-right-from-square text-[9px] ml-0.5 text-slate-400"></i>
+          <a href="#site-inventories" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition whitespace-nowrap shrink-0">
+            <i class="fa-solid fa-boxes-stacked text-amber-400 mr-1"></i>Inventories
           </a>
         </nav>
 
@@ -142,7 +142,7 @@
             </div>
             <div class="text-right leading-tight shrink-0">
               <div id="header-live-time" class="text-[11px] font-mono font-semibold text-white tabular-nums whitespace-nowrap">
-                11:51:40 AM
+                03:56:00 PM
               </div>
               <div id="header-live-date" class="text-[9px] font-mono text-amber-400 whitespace-nowrap">
                 Thu, Dec 17, 2026
@@ -166,8 +166,8 @@
         <a href="#submittal-logs" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">
           <i class="fa-solid fa-file-signature text-amber-400 w-5"></i> Submittal &amp; RFI/RFA Logs
         </a>
-        <a href="https://iijaimeee.github.io/project-northstar-warehouse/" target="_blank" rel="noopener" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">
-          <i class="fa-solid fa-boxes-stacked text-amber-400 w-5"></i> Site Inventories ↗
+        <a href="#site-inventories" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">
+          <i class="fa-solid fa-boxes-stacked text-amber-400 w-5"></i> Site Inventories
         </a>
       </div>
     </div>
@@ -210,7 +210,7 @@
           </div>
           <div>
             <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Packages Active</div>
-            <div class="font-display font-bold text-base sm:text-lg text-white mt-0.5">CP01, CP02, CP05, CP06, CP09A, CP13A</div>
+            <div class="font-display font-bold text-base sm:text-lg text-white mt-0.5">CP01, CP02, CP05, CP06, CP09A, CP13A, CP13B</div>
             <div class="text-xs text-emerald-400 mt-1"><i class="fa-solid fa-circle-check mr-1"></i>8 Active Scopes</div>
           </div>
         </div>
@@ -293,14 +293,14 @@
           <button data-zone="CP05" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
             CP05
           </button>
-          <button data-zone="CP06-CDW" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
-            CP06 (CDW)
+          <button data-zone="CP06" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            CP06
           </button>
           <button data-zone="CP13A" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
             CP13A
           </button>
-          <button data-zone="CP06-PBS" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
-            CP06 (Prod. Support)
+          <button data-zone="CP13B" class="aerial-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            CP13B
           </button>
         </div>
       </div>
@@ -330,9 +330,9 @@
           <button onclick="selectPackage('CP02-ADD')" id="tab-CP02-ADD" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP02 Add'l</button>
           <button onclick="selectPackage('CP09A')" id="tab-CP09A" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP09A</button>
           <button onclick="selectPackage('CP05')" id="tab-CP05" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP05</button>
-          <button onclick="selectPackage('CP06-CDW')" id="tab-CP06-CDW" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP06 (CDW)</button>
+          <button onclick="selectPackage('CP06')" id="tab-CP06" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP06</button>
           <button onclick="selectPackage('CP13A')" id="tab-CP13A" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP13A</button>
-          <button onclick="selectPackage('CP06-PBS')" id="tab-CP06-PBS" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP06 (Prod. Support)</button>
+          <button onclick="selectPackage('CP13B')" id="tab-CP13B" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP13B</button>
         </div>
       </div>
 
@@ -341,127 +341,77 @@
       <div id="package-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </section>
 
-    <!-- 4. ONLINE SUBMITTAL, RFI & RFA LOGS -->
+    <!-- 4. SUBMITTAL TRACKING PORTAL DASHBOARD (READ-ONLY LIVE SYNC) -->
     <section id="submittal-logs" aria-labelledby="logs-heading" class="space-y-6 pt-4 border-t border-slate-200">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <div class="flex items-center gap-2 text-xs font-mono font-semibold text-amber-600 uppercase tracking-wider">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold text-amber-600 uppercase tracking-wider">
             <i class="fa-solid fa-folder-tree"></i>
-            <span>Document Control &amp; Engineering Approvals</span>
+            <span>Document Control &amp; Submittal Tracking</span>
+            <span id="sub-live-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold">Connecting...</span>
           </div>
           <h2 id="logs-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
-            Submittal, RFI &amp; RFA Logs
+            Submittal Tracking Dashboard
           </h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Live internal register synced with PECC engineering trackers and Basecamp 7.14 Engineering repositories.
+          <p id="sub-sync-meta" class="text-sm text-slate-600 mt-1">
+            Live read-only dashboard for RFA, RFI, RFMA, Transmittal Documents, and Material Requests across PECC active packages.
           </p>
         </div>
 
-        <button onclick="openSubmittalModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm shadow-sm transition cursor-pointer self-start lg:self-auto">
-          <i class="fa-solid fa-plus text-amber-400"></i> + Log New Submittal
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-4 shadow-xs">
-          <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center text-lg shrink-0">
-              <i class="fa-solid fa-table"></i>
-            </div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="font-semibold text-sm text-slate-900">Master RFA &amp; Submittal Sheet</h3>
-                <span class="w-2 h-2 rounded-full bg-emerald-500" title="Live Synced"></span>
-              </div>
-              <p class="text-xs text-slate-500 mt-0.5">Google Sheets • Auto-updated by Site Eng.</p>
-            </div>
-          </div>
-          <button onclick="triggerExternalLink('Google Sheets: Master RFA & Submittal Tracker')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold transition shrink-0 cursor-pointer">
-            Open <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+        <div class="flex flex-wrap gap-2.5 self-start lg:self-auto">
+          <button type="button" id="sub-refresh-btn" onclick="syncLiveSubmittals(true)" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer">
+            <i id="sub-refresh-icon" class="fa-solid fa-rotate text-amber-600"></i> Sync Live
           </button>
-        </div>
-
-        <div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-4 shadow-xs">
-          <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center text-lg shrink-0">
-              <i class="fa-solid fa-compass-drafting"></i>
-            </div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="font-semibold text-sm text-slate-900">Basecamp 7.14 Engineering</h3>
-                <span class="w-2 h-2 rounded-full bg-emerald-500" title="Connected"></span>
-              </div>
-              <p class="text-xs text-slate-500 mt-0.5">Shop Drawings, IFC Plans &amp; Transmittals</p>
-            </div>
-          </div>
-          <button onclick="triggerExternalLink('Basecamp: 7.14 Engineering Repository')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-amber-600 hover:text-white text-slate-700 text-xs font-semibold transition shrink-0 cursor-pointer">
-            Open <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-          </button>
-        </div>
-
-        <div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-4 shadow-xs">
-          <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center text-lg shrink-0">
-              <i class="fa-solid fa-circle-question"></i>
-            </div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="font-semibold text-sm text-slate-900">Client RFI Resolution Log</h3>
-                <span class="w-2 h-2 rounded-full bg-emerald-500" title="Connected"></span>
-              </div>
-              <p class="text-xs text-slate-500 mt-0.5">Monde Nissin / CM Technical Queries</p>
-            </div>
-          </div>
-          <button onclick="triggerExternalLink('Google Sheets: Client RFI Resolution Tracker')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-600 hover:text-white text-slate-700 text-xs font-semibold transition shrink-0 cursor-pointer">
-            Open <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-          </button>
+          <a id="sub-portal-link" href="https://iijaimeee.github.io/northstar-docs-submittals/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+            <i class="fa-solid fa-arrow-up-right-from-square text-amber-400"></i> Open Submittal Feed
+          </a>
         </div>
       </div>
 
+      <!-- 4 Focused KPI Cards -->
+      <div id="sub-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Dashboard View Switcher & Table -->
       <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-        <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row gap-3 justify-between">
-          <div class="relative flex-1 max-w-md">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-            <input id="log-search" type="text" placeholder="Search ref no., title, or discipline..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+        <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div id="sub-view-tabs" class="flex flex-wrap gap-2">
+            <button type="button" data-sub-view="all" class="sub-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-navy-900 text-white shadow-xs transition cursor-pointer">
+              All Submittals
+            </button>
+            <button type="button" data-sub-view="RFA" class="sub-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+              RFA
+            </button>
+            <button type="button" data-sub-view="RFI" class="sub-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+              RFI
+            </button>
+            <button type="button" data-sub-view="RFMA" class="sub-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+              RFMA
+            </button>
+            <button type="button" data-sub-view="Transmittal" class="sub-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+              Transmittals
+            </button>
+            <button type="button" data-sub-view="Material Request" class="sub-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+              Material Requests
+            </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5">
-            <select id="filter-log-pkg" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="all">All Packages</option>
-              <option value="CP01">CP01</option>
-              <option value="CP02">CP02</option>
-              <option value="CP09/CP09A">CP09/CP09A</option>
-              <option value="CP13A">CP13A</option>
-            </select>
-
-            <select id="filter-log-type" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="all">All Types</option>
-              <option value="RFA">RFA</option>
-              <option value="RFI">RFI</option>
-              <option value="Material Submittal">Material Submittal</option>
-              <option value="Shop Drawing">Shop Drawing</option>
-            </select>
-
-            <select id="filter-log-status" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="all">All Statuses</option>
-              <option value="Approved">Approved</option>
-              <option value="Under Review">Under Review</option>
-              <option value="On Hold / For Revision">On Hold / For Revision</option>
-            </select>
+          <div class="relative w-full lg:w-72">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input id="sub-search-input" type="text" placeholder="Search ref no., package, discipline..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
         </div>
 
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-100/80 border-b border-slate-200 text-[11px] font-mono uppercase tracking-wider text-slate-600">
+            <thead class="bg-slate-100/80 border-b border-slate-200 text-[11px] font-mono uppercase tracking-wider text-slate-600">
+              <tr>
                 <th class="py-3.5 px-4">Reference No.</th>
                 <th class="py-3.5 px-4">Package</th>
                 <th class="py-3.5 px-4">Type</th>
+                <th class="py-3.5 px-4">Discipline</th>
                 <th class="py-3.5 px-4">Subject / Description</th>
-                <th class="py-3.5 px-4">Date Logged</th>
+                <th class="py-3.5 px-4">Date</th>
                 <th class="py-3.5 px-4">Status</th>
-                <th class="py-3.5 px-4 text-right">File</th>
               </tr>
             </thead>
             <tbody id="submittal-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
@@ -469,8 +419,8 @@
         </div>
 
         <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span id="log-count-label">Showing 0 entries</span>
-          <span class="font-mono">Sync ID: PECC-MBL-2026-LOG</span>
+          <span id="sub-count-label">Showing 0 entries</span>
+          <span class="font-mono">Sync ID: PECC-MBL-2026-SUB</span>
         </div>
       </div>
     </section>
@@ -574,70 +524,8 @@
     </div>
   </div>
 
-  <!-- MODAL 2: LOG NEW SUBMITTAL / RFI -->
-  <div id="submittal-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
-      <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
-        <h3 class="font-display font-bold text-lg"><i class="fa-solid fa-file-circle-plus text-amber-400 mr-2"></i>Log New Submittal / RFI</h3>
-        <button onclick="closeSubmittalModal()" class="text-slate-400 hover:text-white cursor-pointer">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-      <form id="submittal-form" class="p-6 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Reference No.</label>
-            <input id="input-ref" type="text" required placeholder="e.g., PECC-CP02-RFA-048" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Construction Package</label>
-            <select id="input-pkg" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
-              <option value="CP01">CP01</option>
-              <option value="CP02">CP02</option>
-              <option value="CP09/CP09A">CP09/CP09A</option>
-              <option value="CP13A">CP13A</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Document Type</label>
-            <select id="input-type" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
-              <option value="RFA">RFA</option>
-              <option value="RFI">RFI</option>
-              <option value="Material Submittal">Material Submittal</option>
-              <option value="Shop Drawing">Shop Drawing</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Initial Status</label>
-            <select id="input-status" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
-              <option value="Under Review">Under Review</option>
-              <option value="Approved">Approved</option>
-              <option value="On Hold / For Revision">On Hold / For Revision</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Subject / Title</label>
-          <input id="input-title" type="text" required placeholder="e.g., Ready-Mix Concrete 4000 PSI Mix Design for Slab-on-Grade" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-        </div>
-
-        <div class="pt-2 flex justify-end gap-2.5">
-          <button type="button" onclick="closeSubmittalModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 cursor-pointer">
-            Cancel
-          </button>
-          <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-950 font-semibold text-sm shadow-sm cursor-pointer">
-            Add to Register
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
+    const DEFAULT_SUBMITTAL_API_URL = "https://script.google.com/macros/s/AKfycbxr3w-9t4bhe-3ed77Tl0KMNueqlr6T-TI762RambfStGXBEIMP-UzgBDY64FYt9-F3/exec";
     const DEFAULT_WAREHOUSE_API_URL = "https://script.google.com/macros/s/AKfycbxlZI574JijJK9VDFBwrpX6nr2_GQCjfn83Xeg-99Y4VKmPOs_BJwZhlzwKPO5MSr-PYw/exec";
 
     function updateHeaderClock() {
@@ -767,7 +655,7 @@
       {
         id: 6,
         title: "CP06 — Electronics Works (CDW & Support Utilities)",
-        zone: "CP06-CDW",
+        zone: "CP06",
         date: "2026-12-01 • 03:50 PM",
         altitude: "85m AGL",
         desc: "Electronics works for the Central Distribution Warehouse and support utilities.",
@@ -784,8 +672,8 @@
       },
       {
         id: 8,
-        title: "CP06 — Electronics Works (Production Support Structure)",
-        zone: "CP06-PBS",
+        title: "CP13B — Electronics Works (Production Support Structure)",
+        zone: "CP13B",
         date: "2026-12-01 • 11:00 AM",
         altitude: "85m AGL",
         desc: "Electronics works for the Production Building Support Structure.",
@@ -796,7 +684,6 @@
     const constructionPackages = {
       "CP01": {
         code: "CP01",
-        label: "CP01",
         title: "Site Grading and Permanent Fence/Gate Works",
         dateStarted: "January 03, 2025",
         targetCompletion: "December 16, 2025",
@@ -809,7 +696,6 @@
       },
       "CP02": {
         code: "CP02",
-        label: "CP02",
         title: "General Construction Works (CSA&P) for Central Distribution Warehouse and Ancillary Buildings",
         dateStarted: "March 10, 2025",
         targetCompletion: "January 16, 2027",
@@ -822,7 +708,6 @@
       },
       "CP02-ADD": {
         code: "CP02 Additional Works",
-        label: "CP02 Add'l",
         title: "General Construction Works (CSA&P) for Rainwater Harvester Tank",
         dateStarted: "July 25, 2026",
         targetCompletion: "December 24, 2026",
@@ -835,7 +720,6 @@
       },
       "CP09A": {
         code: "CP09A",
-        label: "CP09A",
         title: "General Construction Works (CSA&P) for Production & Packing Building",
         dateStarted: "October 21, 2026",
         targetCompletion: "February 28, 2027",
@@ -848,7 +732,6 @@
       },
       "CP05": {
         code: "CP05",
-        label: "CP05",
         title: "Electrical Works for Central Distribution Warehouse & Support Utilities",
         dateStarted: "July 10, 2025",
         targetCompletion: "—",
@@ -859,9 +742,8 @@
         photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP05+Electrical+Photo+Template",
         photoCaption: "Replace src with your CP05 electrical works photo."
       },
-      "CP06-CDW": {
+      "CP06": {
         code: "CP06",
-        label: "CP06 (CDW)",
         title: "Electronics Works for Central Distribution Warehouse & Support Utilities",
         dateStarted: "July 10, 2025",
         targetCompletion: "—",
@@ -869,12 +751,11 @@
         progress: "91.14%",
         progressNum: 91.14,
         statusColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
-        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP06+CDW+Electronics+Photo",
+        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP06+Electronics+Photo",
         photoCaption: "Replace src with your CP06 CDW electronics photo."
       },
       "CP13A": {
         code: "CP13A",
-        label: "CP13A",
         title: "Electronics Works for Production & Packing Building",
         dateStarted: "August 10, 2026",
         targetCompletion: "—",
@@ -885,9 +766,8 @@
         photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP13A+Electronics+Photo",
         photoCaption: "Replace src with your CP13A electronics works photo."
       },
-      "CP06-PBS": {
-        code: "CP06",
-        label: "CP06 (Prod. Support)",
+      "CP13B": {
+        code: "CP13B",
         title: "Electronics Works for Production Building Support Structure",
         dateStarted: "October 20, 2026",
         targetCompletion: "—",
@@ -895,37 +775,38 @@
         progress: "10.32%",
         progressNum: 10.32,
         statusColor: "bg-sky-100 text-sky-800 border-sky-200",
-        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP06+Prod+Support+Photo",
-        photoCaption: "Replace src with your CP06 Production Building Support Structure photo."
+        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP13B+Electronics+Photo",
+        photoCaption: "Replace src with your CP13B Production Building Support Structure photo."
       }
     };
 
     let submittalLogs = [
-      { ref: "PECC-CP02-MAT-041", pkg: "CP02", type: "Material Submittal", title: "4,500 PSI Ready-Mix Concrete Design Mix (28-Day Compressive Strength)", date: "2026-12-08", status: "Approved" },
-      { ref: "PECC-CP09-SD-029", pkg: "CP09/CP09A", type: "Shop Drawing", title: "Central Distribution Warehouse Slab Jointing & Saw-Cut Layout Plan", date: "2026-12-07", status: "Under Review" },
-      { ref: "PECC-CP01-RFA-064", pkg: "CP01", type: "RFA", title: "Zone 2 Gravel Bedding (GB) Source Quarry & Sieve Analysis Approval", date: "2026-12-06", status: "Approved" },
-      { ref: "PECC-CP13A-RFI-012", pkg: "CP13A", type: "RFI", title: "Invert Elevation Clarification at North Perimeter Box Culvert Crossing", date: "2026-12-05", status: "On Hold / For Revision" },
-      { ref: "PECC-CP02-RFA-052", pkg: "CP02", type: "RFA", title: "Anchor Bolt & Base Plate Grouting Method Statement (Non-Shrink Grout)", date: "2026-12-04", status: "Approved" },
-      { ref: "PECC-CP09-MAT-018", pkg: "CP09/CP09A", type: "Material Submittal", title: "Metallic Dry-Shake Floor Hardener & Curing Compound Technical Data", date: "2026-12-02", status: "Under Review" }
+      { ref: "PECC-MPI-Northstar-CP09A-RFA-STR-085", pkg: "CP09A", type: "RFA", discipline: "STR", title: "Production & Packing Building Slab Reinforcement Layout (Rev 085A)", date: "2026-12-16", status: "Under Review" },
+      { ref: "PECC-MPI-Northstar-CP02-RFMA-STR-041", pkg: "CP02", type: "RFMA", discipline: "STR", title: "4,500 PSI Ready-Mix Concrete Design Mix (28-Day Compressive Strength)", date: "2026-12-14", status: "Approved" },
+      { ref: "PECC-MPI-Northstar-CP01-RFA-CIV-064", pkg: "CP01", type: "RFA", discipline: "AR", title: "Site Grading & Permanent Fence/Gate Final Alignment", date: "2026-12-10", status: "Approved" },
+      { ref: "PECC-MPI-Northstar-CP13A-RFI-ECE-012", pkg: "CP13A", type: "RFI", discipline: "ECE", title: "Conduit Routing Clarification for Production & Packing Building", date: "2026-12-08", status: "Open / For Revision" },
+      { ref: "PECC-MPI-Northstar-CP05-TRN-EE-022", pkg: "CP05", type: "Transmittal", discipline: "EE", title: "As-Built Electrical Panel Schedules & Single-Line Diagrams", date: "2026-12-06", status: "Approved" },
+      { ref: "PECC-MPI-Northstar-CP13B-MR-ECE-004", pkg: "CP13B", type: "Material Request", discipline: "ECE", title: "EMT Conduits & Pull Boxes for Production Support Structure", date: "2026-12-05", status: "Under Review" }
     ];
 
     let catalogLineItems = [
       { code: "MAT-001", name: "Deformed Reinforcing Steel Bars (Grade 60 — 16mm, 20mm, 25mm)", stock: 142.5, minStock: 50, unit: "MT", pkg: "CP01 / CP02" },
-      { code: "MAT-002", name: "Ready-Mix Concrete Allocation (4,000 PSI & 4,500 PSI Pump Mix)", stock: 680, minStock: 250, unit: "cu.m", pkg: "CP02 / CP09/CP09A" },
+      { code: "MAT-002", name: "Ready-Mix Concrete Allocation (4,000 PSI & 4,500 PSI Pump Mix)", stock: 680, minStock: 250, unit: "cu.m", pkg: "CP02 / CP09A" },
       { code: "MAT-003", name: "Gravel Bedding (G1 / GB) & Zone 2 Selected Engineered Backfill", stock: 410, minStock: 450, unit: "cu.m", pkg: "CP01 / CP13A" },
       { code: "MAT-004", name: "ASTM F1554 Grade 55 Anchor Bolts & A36 Base Plates (Pre-Assembled)", stock: 184, minStock: 60, unit: "sets", pkg: "CP01 / CP02" },
-      { code: "MAT-005", name: "Armored Expansion Joint Profiles & Dowel Baskets (Warehouse Slab)", stock: 95, minStock: 150, unit: "ln.m", pkg: "CP09/CP09A" }
+      { code: "MAT-005", name: "Armored Expansion Joint Profiles & Dowel Baskets (Warehouse Slab)", stock: 95, minStock: 150, unit: "ln.m", pkg: "CP09A" }
     ];
 
     let withdrawalRequests = [
       { id: "WDR-2026-084", code: "MAT-002", item: "Ready-Mix Concrete (4,500 PSI Pump Mix)", qty: 120, unit: "cu.m", pkg: "CP02", workFront: "Production & Packing Slab Pour", requestedBy: "Engr. J. De Leon", date: "2026-12-17", status: "Pending" },
-      { id: "WDR-2026-085", code: "MAT-001", item: "Deformed Rebar Grade 60 (20mm)", qty: 18.5, unit: "MT", pkg: "CP09/CP09A", workFront: "CDW East Dock Leveler Pits", requestedBy: "Site Foreman — CP09A", date: "2026-12-17", status: "Pending" },
-      { id: "WDR-2026-086", code: "MAT-005", item: "Armored Expansion Joint Profiles", qty: 60, unit: "ln.m", pkg: "CP09/CP09A", workFront: "Warehouse Bays A–C", requestedBy: "Site Engineer — CP09A", date: "2026-12-16", status: "Pending" },
+      { id: "WDR-2026-085", code: "MAT-001", item: "Deformed Rebar Grade 60 (20mm)", qty: 18.5, unit: "MT", pkg: "CP09A", workFront: "CDW East Dock Leveler Pits", requestedBy: "Site Foreman — CP09A", date: "2026-12-17", status: "Pending" },
+      { id: "WDR-2026-086", code: "MAT-005", item: "Armored Expansion Joint Profiles", qty: 60, unit: "ln.m", pkg: "CP09A", workFront: "Warehouse Bays A–C", requestedBy: "Site Engineer — CP09A", date: "2026-12-16", status: "Pending" },
       { id: "WDR-2026-081", code: "MAT-003", item: "Gravel Bedding (GB)", qty: 140, unit: "cu.m", pkg: "CP01", workFront: "Zone 2 Sub-Base Compaction", requestedBy: "Engr. J. De Leon", date: "2026-12-15", approvedBy: "Engr. J. Cabrera Jr.", status: "Approved" },
       { id: "WDR-2026-082", code: "MAT-004", item: "ASTM F1554 Anchor Bolts & Base Plates", qty: 48, unit: "sets", pkg: "CP02", workFront: "Main Superstructure Gridlines", requestedBy: "Engr. J. De Leon", date: "2026-12-14", approvedBy: "Engr. J. Cabrera Jr.", status: "Approved" },
       { id: "WDR-2026-083", code: "MAT-001", item: "Deformed Rebar Grade 60 (16mm & 25mm)", qty: 24.0, unit: "MT", pkg: "CP01", workFront: "Footing & Pedestal Rebar Cage", requestedBy: "Site Engineer — CP01", date: "2026-12-13", approvedBy: "Engr. J. Cabrera Jr.", status: "Approved" }
     ];
 
+    let activeSubmittalView = "all";
     let activeInventoryView = "catalog";
 
     function showToast(message, type = "info") {
@@ -943,10 +824,6 @@
         toast.classList.add("opacity-0", "translate-y-2");
         setTimeout(() => toast.remove(), 300);
       }, 3200);
-    }
-
-    function triggerExternalLink(label) {
-      showToast(`Opening connected workspace: ${label}`, "amber");
     }
 
     function renderAerialGallery(zoneFilter = "all") {
@@ -1131,30 +1008,74 @@
       `;
     }
 
+    function setBadgeStyle(elId, stateText, mode = "preview") {
+      const badge = document.getElementById(elId);
+      if (!badge) return;
+      if (mode === "live") {
+        badge.className = "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold";
+      } else if (mode === "warn") {
+        badge.className = "px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold";
+      } else {
+        badge.className = "px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold";
+      }
+      badge.textContent = stateText;
+    }
+
     function getStatusBadge(status) {
-      if (status === "Approved") {
-        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Approved</span>`;
+      const s = String(status || "").toLowerCase();
+      if (s.includes("approv") || s.includes("closed")) {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>${status}</span>`;
       }
-      if (status === "Under Review") {
-        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Under Review</span>`;
+      if (s.includes("review") || s.includes("pending")) {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>${status}</span>`;
       }
-      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800"><span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>${status}</span>`;
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800"><span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>${status || "Open"}</span>`;
+    }
+
+    function renderSubmittalKpis() {
+      const total = submittalLogs.length;
+      const approved = submittalLogs.filter(s => /approv|closed/i.test(s.status)).length;
+      const underReview = submittalLogs.filter(s => /review|pending/i.test(s.status)).length;
+      const openRev = total - approved - underReview;
+
+      const cards = [
+        { view: "all", label: "Total Submittals", count: total, sub: "All logged RFA, RFI, RFMA & transmittals", accent: "border-l-slate-700", badge: "text-slate-700" },
+        { view: "all", label: "Approved / Closed", count: approved, sub: "Cleared by MPI / Client", accent: "border-l-emerald-500", badge: "text-emerald-600" },
+        { view: "all", label: "Under Review / Pending", count: underReview, sub: "Awaiting action or response", accent: "border-l-amber-500", badge: "text-amber-600" },
+        { view: "all", label: "Open / For Revision", count: openRev, sub: "Requires revision or follow-up", accent: openRev > 0 ? "border-l-rose-500" : "border-l-emerald-500", badge: openRev > 0 ? "text-rose-600" : "text-emerald-600" }
+      ];
+
+      document.getElementById("sub-kpi-grid").innerHTML = cards.map(c => `
+        <button type="button" onclick="setSubmittalView('${c.view}')" class="text-left bg-white hover:border-amber-500 rounded-xl border border-slate-200 border-l-4 ${c.accent} p-4 shadow-xs transition cursor-pointer">
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-500">${c.label}</div>
+          <div class="font-display font-bold text-2xl ${c.badge} mt-1">${c.count}</div>
+          <p class="text-xs text-slate-600 mt-1">${c.sub}</p>
+        </button>
+      `).join("");
+    }
+
+    function setSubmittalView(view) {
+      activeSubmittalView = view;
+      document.querySelectorAll(".sub-tab-btn").forEach(btn => {
+        const isActive = btn.dataset.subView === view;
+        btn.className = isActive
+          ? "sub-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-navy-900 text-white shadow-xs transition cursor-pointer"
+          : "sub-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer";
+      });
+      renderSubmittalTable();
     }
 
     function renderSubmittalTable() {
-      const searchVal = document.getElementById("log-search").value.toLowerCase();
-      const pkgVal = document.getElementById("filter-log-pkg").value;
-      const typeVal = document.getElementById("filter-log-type").value;
-      const statusVal = document.getElementById("filter-log-status").value;
-
+      const searchVal = (document.getElementById("sub-search-input")?.value || "").toLowerCase().trim();
       const filtered = submittalLogs.filter(item => {
-        const matchesSearch = item.ref.toLowerCase().includes(searchVal) ||
-                              item.title.toLowerCase().includes(searchVal) ||
-                              item.type.toLowerCase().includes(searchVal);
-        const matchesPkg = pkgVal === "all" || item.pkg === pkgVal;
-        const matchesType = typeVal === "all" || item.type === typeVal;
-        const matchesStatus = statusVal === "all" || item.status === statusVal;
-        return matchesSearch && matchesPkg && matchesType && matchesStatus;
+        const matchesView = activeSubmittalView === "all" || String(item.type || "").toLowerCase().includes(activeSubmittalView.toLowerCase());
+        const matchesSearch = !searchVal ||
+          String(item.ref || "").toLowerCase().includes(searchVal) ||
+          String(item.pkg || "").toLowerCase().includes(searchVal) ||
+          String(item.type || "").toLowerCase().includes(searchVal) ||
+          String(item.discipline || "").toLowerCase().includes(searchVal) ||
+          String(item.title || "").toLowerCase().includes(searchVal);
+        return matchesView && matchesSearch;
       });
 
       const tbody = document.getElementById("submittal-table-body");
@@ -1162,7 +1083,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="7" class="py-8 text-center text-sm text-slate-500">
-              No matching submittals or RFIs found. Adjust filters or log a new entry.
+              No matching submittal records found. Adjust search or view filter.
             </td>
           </tr>
         `;
@@ -1173,68 +1094,97 @@
             <td class="py-3.5 px-4 whitespace-nowrap">
               <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-xs font-semibold text-slate-700">${row.pkg}</span>
             </td>
-            <td class="py-3.5 px-4 text-xs font-medium text-slate-600 whitespace-nowrap">${row.type}</td>
-            <td class="py-3.5 px-4 text-slate-800 font-medium min-w-[260px]">${row.title}</td>
+            <td class="py-3.5 px-4 text-xs font-medium text-slate-700 whitespace-nowrap">${row.type}</td>
+            <td class="py-3.5 px-4 font-mono text-xs text-slate-500 whitespace-nowrap">${row.discipline || "—"}</td>
+            <td class="py-3.5 px-4 text-slate-800 font-medium min-w-[240px]">${row.title}</td>
             <td class="py-3.5 px-4 font-mono text-xs text-slate-500 whitespace-nowrap">${row.date}</td>
             <td class="py-3.5 px-4 whitespace-nowrap">${getStatusBadge(row.status)}</td>
-            <td class="py-3.5 px-4 text-right whitespace-nowrap">
-              <button onclick="triggerExternalLink('Document PDF: ${row.ref}')" class="p-2 rounded-lg text-slate-500 hover:text-amber-600 hover:bg-amber-50 transition cursor-pointer" title="View Attachment">
-                <i class="fa-solid fa-file-pdf"></i>
-              </button>
-            </td>
           </tr>
         `).join("");
       }
 
-      document.getElementById("log-count-label").textContent = `Showing ${filtered.length} of ${submittalLogs.length} logged records`;
+      document.getElementById("sub-count-label").textContent = `Showing ${filtered.length} of ${submittalLogs.length} submittal records`;
     }
 
-    ["log-search", "filter-log-pkg", "filter-log-type", "filter-log-status"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderSubmittalTable);
-      document.getElementById(id).addEventListener("change", renderSubmittalTable);
-    });
-
-    function openSubmittalModal() {
-      document.getElementById("submittal-modal").classList.remove("hidden");
+    function getSubmittalApiUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = (params.get("subApi") || "").trim();
+      return fromQuery || DEFAULT_SUBMITTAL_API_URL.trim();
     }
 
-    function closeSubmittalModal() {
-      document.getElementById("submittal-modal").classList.add("hidden");
+    function normalizeSubmittalPayload(payload) {
+      const rows = Array.isArray(payload)
+        ? payload
+        : (payload.submittals || payload.records || payload.logs || payload.data || null);
+      if (!Array.isArray(rows)) return false;
+
+      submittalLogs = rows
+        .filter(r => pickField(r, ["Ref", "Reference", "Subject", "Title", "Description"], ""))
+        .map((r, idx) => ({
+          ref: String(pickField(r, ["Ref", "Reference", "Doc ID", "ID"], `SUB-${idx + 1}`)).trim(),
+          pkg: String(pickField(r, ["Package", "Pkg", "CP"], "CP02")).trim(),
+          type: String(pickField(r, ["Type", "Category"], "RFA")).trim(),
+          discipline: String(pickField(r, ["Discipline", "Disc"], "STR")).trim(),
+          title: String(pickField(r, ["Subject", "Title", "Description"], "Submittal Record")).trim(),
+          date: String(pickField(r, ["Date", "Timestamp", "Date Requested"], "")).slice(0, 10),
+          status: String(pickField(r, ["Status"], "Under Review")).trim()
+        }));
+      return true;
     }
 
-    document.getElementById("submittal-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const today = new Date().toISOString().split("T")[0];
-      const newEntry = {
-        ref: document.getElementById("input-ref").value.trim().toUpperCase(),
-        pkg: document.getElementById("input-pkg").value,
-        type: document.getElementById("input-type").value,
-        title: document.getElementById("input-title").value.trim(),
-        date: today,
-        status: document.getElementById("input-status").value
-      };
-      submittalLogs.unshift(newEntry);
-      renderSubmittalTable();
-      e.target.reset();
-      closeSubmittalModal();
-      showToast(`Logged ${newEntry.ref} into the internal register.`, "success");
-    });
+    async function syncLiveSubmittals(notify = false) {
+      const apiUrl = getSubmittalApiUrl();
+      if (!apiUrl) {
+        setBadgeStyle("sub-live-badge", "Preview Mode", "preview");
+        renderSubmittalKpis();
+        renderSubmittalTable();
+        return;
+      }
+
+      const icon = document.getElementById("sub-refresh-icon");
+      if (icon) icon.classList.add("fa-spin");
+
+      try {
+        const urlObj = new URL(apiUrl);
+        urlObj.searchParams.set("action", "getPublicSummary");
+        urlObj.searchParams.set("_t", String(Date.now()));
+
+        const res = await fetch(urlObj.toString(), { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        const nowLabel = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+        if (payload && (payload.unauthorized === true || payload.ok === false || payload.error)) {
+          const reason = payload.error || "API returned unauthorized.";
+          setBadgeStyle("sub-live-badge", "Auth Required — Redeploy Apps Script", "warn");
+          document.getElementById("sub-sync-meta").textContent = `${reason} (${nowLabel})`;
+          if (notify) showToast(reason, "amber");
+          return;
+        }
+
+        const matched = normalizeSubmittalPayload(payload);
+        if (matched) {
+          setBadgeStyle("sub-live-badge", `Live Synced • ${nowLabel}`, "live");
+          document.getElementById("sub-sync-meta").textContent = `Live submittal data synced at ${nowLabel} (${submittalLogs.length} records).`;
+          if (notify) showToast("Live submittal dashboard synced from Google Sheets.", "success");
+        } else {
+          setBadgeStyle("sub-live-badge", "Preview Data Active", "warn");
+          document.getElementById("sub-sync-meta").textContent = `Connected, using preview layout until getPublicSummary returns submittal records.`;
+        }
+
+        renderSubmittalKpis();
+        renderSubmittalTable();
+      } catch (err) {
+        setBadgeStyle("sub-live-badge", "Sync Retry Needed", "warn");
+        document.getElementById("sub-sync-meta").textContent = `Could not read live submittal sheet (${err.message}). Showing preview records.`;
+        if (notify) showToast(`Submittal sync failed (${err.message}).`, "amber");
+      } finally {
+        if (icon) icon.classList.remove("fa-spin");
+      }
+    }
 
     function getLowStockItems() {
       return catalogLineItems.filter(item => item.stock <= item.minStock);
-    }
-
-    function setLiveBadgeState(stateText, mode = "preview") {
-      const badge = document.getElementById("inv-live-badge");
-      if (!badge) return;
-      if (mode === "live") {
-        badge.className = "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold";
-      } else if (mode === "warn") {
-        badge.className = "px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold";
-      } else {
-        badge.className = "px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold";
-      }
-      badge.textContent = stateText;
     }
 
     function setSyncMetaText(text) {
@@ -1435,7 +1385,7 @@
     async function syncLiveInventory(notify = false) {
       const apiUrl = getWarehouseApiUrl();
       if (!apiUrl) {
-        setLiveBadgeState("Preview Mode", "preview");
+        setBadgeStyle("inv-live-badge", "Preview Mode", "preview");
         renderInventoryKpis();
         renderInventoryTable();
         return;
@@ -1456,7 +1406,7 @@
 
         if (payload && (payload.unauthorized === true || payload.ok === false || payload.error)) {
           const reason = payload.error || "API returned unauthorized.";
-          setLiveBadgeState("Auth Required — Redeploy Code.gs", "warn");
+          setBadgeStyle("inv-live-badge", "Auth Required — Redeploy Code.gs", "warn");
           setSyncMetaText(`${reason} (${nowLabel})`);
           if (notify) showToast(reason, "amber");
           return;
@@ -1464,24 +1414,29 @@
 
         const { foundAny, keys } = normalizeLivePayload(payload);
         if (foundAny) {
-          setLiveBadgeState(`Live Synced • ${nowLabel}`, "live");
+          setBadgeStyle("inv-live-badge", `Live Synced • ${nowLabel}`, "live");
           setSyncMetaText(`Live sheet data synced at ${nowLabel} (${catalogLineItems.length} catalog items, ${withdrawalRequests.length} withdrawals).`);
           if (notify) showToast("Live warehouse data synced from Google Sheets.", "success");
         } else {
-          setLiveBadgeState("Connected — Check JSON Keys", "warn");
+          setBadgeStyle("inv-live-badge", "Connected — Check JSON Keys", "warn");
           setSyncMetaText(`Connected, but keys [${keys.join(", ")}] did not match inventory/withdrawals.`);
         }
 
         renderInventoryKpis();
         renderInventoryTable();
       } catch (err) {
-        setLiveBadgeState("Sync Retry Needed", "warn");
+        setBadgeStyle("inv-live-badge", "Sync Retry Needed", "warn");
         setSyncMetaText(`Could not read live sheet (${err.message}).`);
         if (notify) showToast(`Live sync failed (${err.message}).`, "amber");
       } finally {
         if (icon) icon.classList.remove("fa-spin");
       }
     }
+
+    document.querySelectorAll(".sub-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => setSubmittalView(btn.dataset.subView));
+    });
+    document.getElementById("sub-search-input").addEventListener("input", renderSubmittalTable);
 
     document.querySelectorAll(".inv-tab-btn").forEach(btn => {
       btn.addEventListener("click", () => setInventoryView(btn.dataset.invView));
@@ -1498,11 +1453,8 @@
       });
     });
 
-    ["aerial-modal", "submittal-modal"].forEach(modalId => {
-      const el = document.getElementById(modalId);
-      el.addEventListener("click", (e) => {
-        if (e.target === el) el.classList.add("hidden");
-      });
+    document.getElementById("aerial-modal").addEventListener("click", (e) => {
+      if (e.target.id === "aerial-modal") closeAerialModal();
     });
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -1512,7 +1464,9 @@
       renderAerialGallery("all");
       renderPackageCardsGrid();
       selectPackage("CP01");
+      renderSubmittalKpis();
       renderSubmittalTable();
+      syncLiveSubmittals(false);
       renderInventoryKpis();
       renderInventoryTable();
       syncLiveInventory(false);
