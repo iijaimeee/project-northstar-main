@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT NORTHSTAR | Internal Site Operations &amp; Project Controls Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#070d19',
+              900: '#0b1426',
+              800: '#13213c',
+              700: '#1d3157',
+            },
+            safety: {
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .bg-blueprint-grid {
+      background-color: #0b1426;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .bg-light-grid {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-light-grid text-slate-900 font-sans antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 1. INTERNAL ACCESS & NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur-md border-b border-slate-800 text-white shadow-lg">
+    <div class="bg-amber-500/10 border-b border-amber-500/20 px-4 sm:px-6 lg:px-8 py-1.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 text-amber-400 font-mono font-medium">
+          <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span>PECC INTERNAL TEAM ACCESS ONLY</span>
+        </div>
+        <div class="text-slate-400 hidden sm:flex items-center gap-3">
+          <span><i class="fa-solid fa-location-dot text-amber-400 mr-1"></i>TECO Industrial Park, Mabalacat, Pampanga</span>
+          <span class="text-slate-600">|</span>
+          <span class="font-medium text-slate-300">Precepts Electro-Tech Construction Corp. (PECC)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-amber-500 text-navy-950 flex items-center justify-center font-display font-bold text-lg shadow-inner">
+            PN
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-display font-bold text-base sm:text-lg tracking-tight text-white">
+                PROJECT NORTHSTAR
+              </h1>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-slate-800 text-amber-400 border border-slate-700">
+                PECC-OPS_2026
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 truncate max-w-[230px] sm:max-w-none">
+              Internal Site Operations &amp; Project Controls Portal
+            </p>
+          </div>
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="#overview-aerials" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">
+            <i class="fa-solid fa-helicopter text-amber-400 mr-1.5"></i>Site Overview &amp; Aerials
+          </a>
+          <a href="#construction-packages" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">
+            <i class="fa-solid fa-layer-group text-amber-400 mr-1.5"></i>Construction Packages
+          </a>
+          <a href="#submittal-logs" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">
+            <i class="fa-solid fa-file-signature text-amber-400 mr-1.5"></i>Submittal &amp; RFI/RFA Logs
+          </a>
+          <a href="https://iijaimeee.github.io/project-northstar-warehouse/" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">
+            <i class="fa-solid fa-boxes-stacked text-amber-400 mr-1.5"></i>Site Inventories <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1 text-slate-400"></i>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-2.5 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5">
+            <div class="w-7 h-7 rounded-full bg-slate-700 text-amber-400 flex items-center justify-center text-xs font-bold">
+              JD
+            </div>
+            <div class="text-left leading-tight">
+              <div class="text-xs font-semibold text-slate-200">Engr. J. De Leon</div>
+              <div class="text-[10px] font-mono text-emerald-400">● Site Control Active</div>
+            </div>
+          </div>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 focus:outline-none">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-800 space-y-1">
+        <a href="#overview-aerials" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">
+          <i class="fa-solid fa-helicopter text-amber-400 w-5"></i> Site Overview &amp; Aerials
+        </a>
+        <a href="#construction-packages" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">
+          <i class="fa-solid fa-layer-group text-amber-400 w-5"></i> Construction Packages
+        </a>
+        <a href="#submittal-logs" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">
+          <i class="fa-solid fa-file-signature text-amber-400 w-5"></i> Submittal &amp; RFI/RFA Logs
+        </a>
+        <a href="https://iijaimeee.github.io/project-northstar-warehouse/" target="_blank" rel="noopener" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">
+          <i class="fa-solid fa-boxes-stacked text-amber-400 w-5"></i> Site Inventories ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO / PROJECT OVERVIEW & METRICS BAR -->
+  <section id="overview-aerials" class="bg-blueprint-grid text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-800/80">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-mono font-semibold mb-4">
+            <i class="fa-solid fa-hard-hat"></i>
+            <span>GENERAL CONSTRUCTION WORKS • INDUSTRIAL FACILITY</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+            Production &amp; Packing Building and Central Distribution Warehouse
+          </h2>
+          <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+            Centralized field hub for <span class="text-white font-semibold">Precepts Electro-Tech Construction Corp. (PECC)</span> site operations—tracking drone progress surveys, multi-package civil &amp; structural milestones, engineering submittals, and live material balances.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button onclick="openSubmittalModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-950 font-semibold text-sm shadow-md transition cursor-pointer">
+            <i class="fa-solid fa-plus"></i> Log Submittal / RFI
+          </button>
+          <a href="https://iijaimeee.github.io/project-northstar-warehouse/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-medium text-sm transition">
+            <i class="fa-solid fa-clipboard-list text-amber-400"></i> Stock &amp; Material Log <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-8">
+        <div class="bg-navy-900/90 border border-slate-800 rounded-xl p-4 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-cubes"></i>
+          </div>
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Packages Active</div>
+            <div class="font-display font-bold text-base sm:text-lg text-white mt-0.5">CP01, CP02, CP09A</div>
+            <div class="text-xs text-emerald-400 mt-1"><i class="fa-solid fa-circle-check mr-1"></i>4 Active Work Fronts</div>
+          </div>
+        </div>
+
+        <div class="bg-navy-900/90 border border-slate-800 rounded-xl p-4 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-industry"></i>
+          </div>
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Client / Owner</div>
+            <div class="font-display font-bold text-base sm:text-lg text-white mt-0.5">Monde Nissin / Monde M.Y. San</div>
+            <div class="text-xs text-slate-400 mt-1">Manufacturing &amp; Logistics Hub</div>
+          </div>
+        </div>
+
+        <div class="bg-navy-900/90 border border-slate-800 rounded-xl p-4 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-map-location-dot"></i>
+          </div>
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Project Location</div>
+            <div class="font-display font-bold text-base sm:text-lg text-white mt-0.5">TECO Industrial Park</div>
+            <div class="text-xs text-slate-400 mt-1">Bundagul, Mabalacat, Pampanga</div>
+          </div>
+        </div>
+
+        <div class="bg-navy-900/90 border border-slate-800 rounded-xl p-4 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-helmet-safety"></i>
+          </div>
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-slate-400">General Contractor</div>
+            <div class="font-display font-bold text-base sm:text-lg text-white mt-0.5">PECC Operations</div>
+            <div class="text-xs text-amber-400 mt-1">Internal Team Controls Portal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+
+    <!-- AERIAL SITE SHOWCASE -->
+    <section aria-labelledby="aerial-heading" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-mono font-semibold text-amber-600 uppercase tracking-wider">
+            <i class="fa-solid fa-satellite"></i>
+            <span>UAV Drone Progress Documentation</span>
+          </div>
+          <h2 id="aerial-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            Aerial Site Progress Gallery
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Click any aerial capture to inspect high-resolution site conditions, gridlines, and earthworks progress.
+          </p>
+        </div>
+
+        <div id="aerial-filters" class="flex flex-wrap gap-2">
+          <button data-zone="all" class="aerial-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-navy-900 text-white shadow-sm transition cursor-pointer">
+            All Zones
+          </button>
+          <button data-zone="Project Site" class="aerial-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            Project Site
+          </button>
+          <button data-zone="Central Distribution Warehouse" class="aerial-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            Central Distribution Warehouse
+          </button>
+          <button data-zone="Ancillary Buildings" class="aerial-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            Ancillary Buildings
+          </button>
+          <button data-zone="Production Building" class="aerial-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            Production Building
+          </button>
+          <button data-zone="Packing Building" class="aerial-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+            Packing Building
+          </button>
+        </div>
+      </div>
+
+      <div id="aerial-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 3. CONSTRUCTION PACKAGES BREAKDOWN -->
+    <section id="construction-packages" aria-labelledby="packages-heading" class="space-y-6 pt-4 border-t border-slate-200">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-mono font-semibold text-amber-600 uppercase tracking-wider">
+            <i class="fa-solid fa-diagram-project"></i>
+            <span>Work Breakdown &amp; Site Assignments</span>
+          </div>
+          <h2 id="packages-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            Construction Packages Breakdown
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Select a contract package tab to view scope deliverables, assigned PECC engineering leads, and schedule links.
+          </p>
+        </div>
+
+        <div role="tablist" class="inline-flex flex-wrap bg-slate-200/80 p-1 rounded-xl border border-slate-300/70 gap-1">
+          <button onclick="selectPackage('CP01')" id="tab-CP01" class="pkg-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold bg-navy-900 text-white shadow transition cursor-pointer">
+            CP01
+          </button>
+          <button onclick="selectPackage('CP02')" id="tab-CP02" class="pkg-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">
+            CP02
+          </button>
+          <button onclick="selectPackage('CP09')" id="tab-CP09" class="pkg-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">
+            CP09A
+          </button>
+          <button onclick="selectPackage('CP13A')" id="tab-CP13A" class="pkg-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">
+            CP13A
+          </button>
+        </div>
+      </div>
+
+      <div id="package-detail-panel" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div onclick="selectPackage('CP01')" class="cursor-pointer bg-white hover:border-amber-500 border border-slate-200 rounded-xl p-4 transition shadow-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-sm text-navy-900">CP01</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Active • 78%</span>
+          </div>
+          <p class="text-xs font-semibold text-slate-800 mt-2">Site Dev, Earthworks &amp; Substructure</p>
+          <p class="text-[11px] text-slate-500 mt-1">Zone 2 &amp; Zone 3 Backfill, Foundations</p>
+        </div>
+
+        <div onclick="selectPackage('CP02')" class="cursor-pointer bg-white hover:border-amber-500 border border-slate-200 rounded-xl p-4 transition shadow-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-sm text-navy-900">CP02</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Active • 64%</span>
+          </div>
+          <p class="text-xs font-semibold text-slate-800 mt-2">Production &amp; Packing Building</p>
+          <p class="text-[11px] text-slate-500 mt-1">Superstructure, Slab-on-Grade &amp; Envelope</p>
+        </div>
+
+        <div onclick="selectPackage('CP09')" class="cursor-pointer bg-white hover:border-amber-500 border border-slate-200 rounded-xl p-4 transition shadow-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-sm text-navy-900">CP09 / CP09A</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Ongoing • 52%</span>
+          </div>
+          <p class="text-xs font-semibold text-slate-800 mt-2">Central Distribution Warehouse</p>
+          <p class="text-[11px] text-slate-500 mt-1">High-Flatness Industrial Slab &amp; Loading Bays</p>
+        </div>
+
+        <div onclick="selectPackage('CP13A')" class="cursor-pointer bg-white hover:border-amber-500 border border-slate-200 rounded-xl p-4 transition shadow-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-sm text-navy-900">CP13A</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800">Mobilizing • 31%</span>
+          </div>
+          <p class="text-xs font-semibold text-slate-800 mt-2">External Civil &amp; Perimeter Roads</p>
+          <p class="text-[11px] text-slate-500 mt-1">PCCP Roadways, Culverts &amp; Pipe Racks</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ONLINE SUBMITTAL, RFI & RFA LOGS -->
+    <section id="submittal-logs" aria-labelledby="logs-heading" class="space-y-6 pt-4 border-t border-slate-200">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-mono font-semibold text-amber-600 uppercase tracking-wider">
+            <i class="fa-solid fa-folder-tree"></i>
+            <span>Document Control &amp; Engineering Approvals</span>
+          </div>
+          <h2 id="logs-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            Submittal, RFI &amp; RFA Logs
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Live internal register synced with PECC engineering trackers and Basecamp 7.14 Engineering repositories.
+          </p>
+        </div>
+
+        <button onclick="openSubmittalModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm shadow-sm transition cursor-pointer self-start lg:self-auto">
+          <i class="fa-solid fa-plus text-amber-400"></i> + Log New Submittal
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-4 shadow-xs">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-table"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-semibold text-sm text-slate-900">Master RFA &amp; Submittal Sheet</h3>
+                <span class="w-2 h-2 rounded-full bg-emerald-500" title="Live Synced"></span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Google Sheets • Auto-updated by Site Eng.</p>
+            </div>
+          </div>
+          <button onclick="triggerExternalLink('Google Sheets: Master RFA & Submittal Tracker')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold transition shrink-0 cursor-pointer">
+            Open <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </button>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-4 shadow-xs">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-compass-drafting"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-semibold text-sm text-slate-900">Basecamp 7.14 Engineering</h3>
+                <span class="w-2 h-2 rounded-full bg-emerald-500" title="Connected"></span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Shop Drawings, IFC Plans &amp; Transmittals</p>
+            </div>
+          </div>
+          <button onclick="triggerExternalLink('Basecamp: 7.14 Engineering Repository')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-amber-600 hover:text-white text-slate-700 text-xs font-semibold transition shrink-0 cursor-pointer">
+            Open <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </button>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-4 shadow-xs">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-semibold text-sm text-slate-900">Client RFI Resolution Log</h3>
+                <span class="w-2 h-2 rounded-full bg-emerald-500" title="Connected"></span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Monde Nissin / CM Technical Queries</p>
+            </div>
+          </div>
+          <button onclick="triggerExternalLink('Google Sheets: Client RFI Resolution Tracker')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-600 hover:text-white text-slate-700 text-xs font-semibold transition shrink-0 cursor-pointer">
+            Open <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row gap-3 justify-between">
+          <div class="relative flex-1 max-w-md">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input id="log-search" type="text" placeholder="Search ref no., title, or discipline..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="filter-log-pkg" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="all">All Packages</option>
+              <option value="CP01">CP01</option>
+              <option value="CP02">CP02</option>
+              <option value="CP09/CP09A">CP09/CP09A</option>
+              <option value="CP13A">CP13A</option>
+            </select>
+
+            <select id="filter-log-type" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="all">All Types</option>
+              <option value="RFA">RFA</option>
+              <option value="RFI">RFI</option>
+              <option value="Material Submittal">Material Submittal</option>
+              <option value="Shop Drawing">Shop Drawing</option>
+            </select>
+
+            <select id="filter-log-status" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="all">All Statuses</option>
+              <option value="Approved">Approved</option>
+              <option value="Under Review">Under Review</option>
+              <option value="On Hold / For Revision">On Hold / For Revision</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100/80 border-b border-slate-200 text-[11px] font-mono uppercase tracking-wider text-slate-600">
+                <th class="py-3.5 px-4">Reference No.</th>
+                <th class="py-3.5 px-4">Package</th>
+                <th class="py-3.5 px-4">Type</th>
+                <th class="py-3.5 px-4">Subject / Description</th>
+                <th class="py-3.5 px-4">Date Logged</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4 text-right">File</th>
+              </tr>
+            </thead>
+            <tbody id="submittal-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
+          </table>
+        </div>
+
+        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span id="log-count-label">Showing 0 entries</span>
+          <span class="font-mono">Sync ID: PECC-MBL-2026-LOG</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SITE INVENTORIES -->
+    <section id="site-inventories" aria-labelledby="inventory-heading" class="space-y-6 pt-4 border-t border-slate-200">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold text-amber-600 uppercase tracking-wider">
+            <i class="fa-solid fa-warehouse"></i>
+            <span>Warehouse &amp; Yard Stock Control</span>
+            <span id="inv-live-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold">Preview Mode</span>
+          </div>
+          <h2 id="inventory-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            Site Inventories
+          </h2>
+          <p id="inv-sync-meta" class="text-sm text-slate-600 mt-1">
+            Catalog line items, low stock alerts, and pending or approved withdrawals across PECC active packages.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 self-start lg:self-auto">
+          <button type="button" id="inv-refresh-btn" onclick="syncLiveInventory(true)" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer">
+            <i id="inv-refresh-icon" class="fa-solid fa-rotate text-amber-600"></i> Sync Live
+          </button>
+          <button type="button" onclick="promptWarehouseApiUrl()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-medium text-xs sm:text-sm shadow-xs transition cursor-pointer">
+            <i class="fa-solid fa-link text-amber-400"></i> Set API Link
+          </button>
+          <a href="https://iijaimeee.github.io/project-northstar-warehouse/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Full Warehouse Portal
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Focused KPI Cards -->
+      <div id="inv-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- View Switcher & Search -->
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div id="inv-view-tabs" class="flex flex-wrap gap-2">
+            <button type="button" data-inv-view="catalog" class="inv-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-navy-900 text-white shadow-xs transition cursor-pointer">
+              Catalog Line Items
+            </button>
+            <button type="button" data-inv-view="low-stock" class="inv-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+              Low Stock Alerts
+            </button>
+            <button type="button" data-inv-view="pending" class="inv-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+              Pending Withdrawals
+            </button>
+            <button type="button" data-inv-view="approved" class="inv-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+              Approved Withdrawals
+            </button>
+          </div>
+
+          <div class="relative w-full lg:w-72">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input id="inv-search-input" type="text" placeholder="Search code, item, or package..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead id="inv-table-head" class="bg-slate-100/80 border-b border-slate-200 text-[11px] font-mono uppercase tracking-wider text-slate-600"></thead>
+            <tbody id="inv-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span class="w-6 h-6 rounded bg-amber-500 text-navy-950 font-display font-bold flex items-center justify-center text-xs">PN</span>
+        <span class="text-slate-300 font-semibold">Project Northstar — TECO Industrial Park, Mabalacat, Pampanga</span>
+      </div>
+      <div class="text-center sm:text-right">
+        <span>Precepts Electro-Tech Construction Corp. (PECC) • Confidential Internal Operations Portal</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: AERIAL PHOTO LIGHTBOX -->
+  <div id="aerial-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-navy-900 border border-slate-700 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl text-white">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+        <div>
+          <span id="modal-aerial-zone" class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 font-mono text-xs font-semibold">Zone</span>
+          <h3 id="modal-aerial-title" class="font-display font-bold text-lg sm:text-xl text-white mt-1">Aerial View</h3>
+        </div>
+        <button onclick="closeAerialModal()" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="bg-black flex items-center justify-center max-h-[65vh] overflow-hidden">
+        <img id="modal-aerial-img" src="" alt="Aerial Inspection" class="w-full h-auto max-h-[65vh] object-contain" />
+      </div>
+      <div class="px-5 py-4 bg-navy-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-300">
+        <p id="modal-aerial-desc" class="text-slate-300"></p>
+        <span id="modal-aerial-date" class="font-mono text-amber-400 shrink-0"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: LOG NEW SUBMITTAL / RFI -->
+  <div id="submittal-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg"><i class="fa-solid fa-file-circle-plus text-amber-400 mr-2"></i>Log New Submittal / RFI</h3>
+        <button onclick="closeSubmittalModal()" class="text-slate-400 hover:text-white cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <form id="submittal-form" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Reference No.</label>
+            <input id="input-ref" type="text" required placeholder="e.g., PECC-CP02-RFA-048" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Construction Package</label>
+            <select id="input-pkg" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+              <option value="CP01">CP01</option>
+              <option value="CP02">CP02</option>
+              <option value="CP09/CP09A">CP09/CP09A</option>
+              <option value="CP13A">CP13A</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Document Type</label>
+            <select id="input-type" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+              <option value="RFA">RFA</option>
+              <option value="RFI">RFI</option>
+              <option value="Material Submittal">Material Submittal</option>
+              <option value="Shop Drawing">Shop Drawing</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Initial Status</label>
+            <select id="input-status" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+              <option value="Under Review">Under Review</option>
+              <option value="Approved">Approved</option>
+              <option value="On Hold / For Revision">On Hold / For Revision</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Subject / Title</label>
+          <input id="input-title" type="text" required placeholder="e.g., Ready-Mix Concrete 4000 PSI Mix Design for Slab-on-Grade" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeSubmittalModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-950 font-semibold text-sm shadow-sm cursor-pointer">
+            Add to Register
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function formatImageUrl(url) {
+      const match = String(url || "").match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (match) {
+        return `https://lh3.googleusercontent.com/d/${match[1]}=w1600`;
+      }
+      return url;
+    }
+
+    const aerialPhotos = [
+      {
+        id: 1,
+        title: "Central Distribution Warehouse (NW Side)",
+        zone: "Central Distribution Warehouse",
+        date: "2026-07-24 • 07:26 AM",
+        altitude: "50m AGL",
+        desc: "Aerial oblique view from the northwest side showing completed roofing, exterior metal cladding, cantilevered loading bay canopy, and concrete apron paving.",
+        img: "https://drive.google.com/file/d/1Fo_urbK_3izgY8IP_Nc6_UVv7HCqb_oT/view?usp=sharing"
+      },
+      {
+        id: 2,
+        title: "Central Distribution Warehouse — Slab-on-Grade Pouring",
+        zone: "Central Distribution Warehouse",
+        date: "2026-12-07 • 04:15 PM",
+        altitude: "95m AGL",
+        desc: "High-bay warehouse footprint showing laser-screeded slab-on-grade bays, vapor barrier installation, and loading dock apron works.",
+        img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        id: 3,
+        title: "Zone 2 — Sub-Base Compaction & Gravel Bedding (GB)",
+        zone: "Project Site",
+        date: "2026-12-06 • 10:00 AM",
+        altitude: "110m AGL",
+        desc: "Zone 2 earthworks progression featuring compacted selected backfill layers, FDT test stations, and perimeter storm drainage trenching.",
+        img: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        id: 4,
+        title: "Zone 3 — Access Roadway & Utility Corridor Excavation",
+        zone: "Ancillary Buildings",
+        date: "2026-12-05 • 02:45 PM",
+        altitude: "130m AGL",
+        desc: "CP13A external civil corridor connecting the main TECO Industrial Park spine road to the Monde M.Y. San logistics gate.",
+        img: "https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        id: 5,
+        title: "Full Site Panorama — TECO Industrial Park Lot Overview",
+        zone: "Production Building",
+        date: "2026-12-03 • 08:20 AM",
+        altitude: "150m AGL",
+        desc: "Comprehensive site overview capturing batching plant logistics, rebar fabrication yard, and simultaneous CP01/CP02/CP09 operations.",
+        img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        id: 6,
+        title: "Central Distribution Warehouse — East Dock & Canopy Foundations",
+        zone: "Packing Building",
+        date: "2026-12-01 • 03:50 PM",
+        altitude: "85m AGL",
+        desc: "Reinforced concrete dock leveler pits and retaining wall formwork progress at the distribution and packing wing.",
+        img: "https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1200&q=80"
+      }
+    ];
+
+    const constructionPackages = {
+      CP01: {
+        code: "CP01",
+        title: "Site Development, Bulk Earthworks & Substructure Foundations",
+        status: "Active • 78% Complete",
+        statusColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
+        zone: "Zone 2, Zone 3 & Main Building Footprints",
+        summary: "Covers site clearing, bulk excavation, Zone 2 & Zone 3 engineered backfill, gravel bedding (GB), isolated & combined footings, tie beams, and anchor bolt pedestals.",
+        scopeItems: [
+          "Engineered Backfill & Field Density Testing (FDT) across Zone 2 & Zone 3",
+          "Sub-base Gravel Bedding (GB) compaction & termite soil poisoning",
+          "Reinforced Concrete Footings, Pedestals & Anchor Bolt Template Setting",
+          "Underground Storm & Sanitary Main Trunklines"
+        ],
+        leads: [
+          { role: "Construction PM", name: "Engr. Jovito Cabrera Jr.", initials: "JC" },
+          { role: "Project Manager", name: "Engr. Rodel Yongco", initials: "RY" },
+          { role: "Site / Planning Engr.", name: "Engr. James Philip De Leon", initials: "JD" }
+        ],
+        scheduleCode: "PECC-SCH-CP01-REV04",
+        drawingFolder: "7.14 Engineering / CP01-IFC-Structural"
+      },
+      CP02: {
+        code: "CP02",
+        title: "Production & Packing Building — Main Superstructure & Slab Works",
+        status: "Active • 64% Complete",
+        statusColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
+        zone: "Production & Packing Building (Monde Nissin / M.Y. San)",
+        summary: "General construction works for the primary manufacturing and automated packing facility, including heavy-duty slab-on-grade, mezzanine slabs, masonry partitions, and structural steel coordination.",
+        scopeItems: [
+          "Heavy-Duty Fiber & Rebar Reinforced Slab-on-Grade (4,000–4,500 PSI)",
+          "Equipment Foundations, Trench Drains & Hygienic Curbs",
+          "CHB Firewall & Insulated Partition Masonry Works",
+          "Roofing, Cladding & MEPFS Embedded Sleeve Coordination"
+        ],
+        leads: [
+          { role: "Construction PM", name: "Engr. Jovito Cabrera Jr.", initials: "JC" },
+          { role: "Project Manager", name: "Engr. Rodel Yongco", initials: "RY" },
+          { role: "Site / Planning Engr.", name: "Engr. James Philip De Leon", initials: "JD" }
+        ],
+        scheduleCode: "PECC-SCH-CP02-REV03",
+        drawingFolder: "7.14 Engineering / CP02-Prod-Packing"
+      },
+      CP09: {
+        code: "CP09 / CP09A",
+        title: "Central Distribution Warehouse & Automated Logistics Bays",
+        status: "Ongoing • 52% Complete",
+        statusColor: "bg-amber-100 text-amber-800 border-amber-200",
+        zone: "Central Distribution Warehouse",
+        summary: "Execution of high-flatness super-flat warehouse flooring, hydraulic dock leveler pits, canopy foundations, and warehouse office annex civil works.",
+        scopeItems: [
+          "Super-Flat Laser-Screeded Warehouse Slab-on-Grade (FM2 / FF50)",
+          "24-Bay Loading Dock Leveler Pits & Bumper Foundations",
+          "Armored Construction Joints & Dry-Shake Floor Hardener Application",
+          "Warehouse Dispatch Office & Battery Charging Room Civil Works"
+        ],
+        leads: [
+          { role: "Construction PM", name: "Engr. Jovito Cabrera Jr.", initials: "JC" },
+          { role: "Project Manager", name: "Engr. Rodel Yongco", initials: "RY" },
+          { role: "Site / Planning Engr.", name: "Engr. James Philip De Leon", initials: "JD" }
+        ],
+        scheduleCode: "PECC-SCH-CP09A-REV02",
+        drawingFolder: "7.14 Engineering / CP09-Warehouse"
+      },
+      CP13A: {
+        code: "CP13A",
+        title: "External Civil Works, Perimeter Roads, Drainage & Pipe Racks",
+        status: "Mobilizing • 31% Complete",
+        statusColor: "bg-sky-100 text-sky-800 border-sky-200",
+        zone: "Perimeter & External Site Infrastructure",
+        summary: "Site-wide heavy-duty concrete roadways, truck marshalling yards, box culverts, perimeter security fencing, and external utility pipe rack foundations.",
+        scopeItems: [
+          "Heavy-Duty Portland Cement Concrete Pavement (PCCP) for 40-ft Trailers",
+          "Reinforced Concrete Box Culverts & Retention Pond Outfall",
+          "External Steel Pipe Rack Pedestals & Transformer Pads",
+          "Perimeter Security Wall, Guardhouses & Weighbridge Pit"
+        ],
+        leads: [
+          { role: "Construction PM", name: "Engr. Jovito Cabrera Jr.", initials: "JC" },
+          { role: "Project Manager", name: "Engr. Rodel Yongco", initials: "RY" },
+          { role: "Site / Planning Engr.", name: "Engr. James Philip De Leon", initials: "JD" }
+        ],
+        scheduleCode: "PECC-SCH-CP13A-REV01",
+        drawingFolder: "7.14 Engineering / CP13A-External-Civil"
+      }
+    };
+
+    let submittalLogs = [
+      { ref: "PECC-CP02-MAT-041", pkg: "CP02", type: "Material Submittal", title: "4,500 PSI Ready-Mix Concrete Design Mix (28-Day Compressive Strength)", date: "2026-12-08", status: "Approved" },
+      { ref: "PECC-CP09-SD-029", pkg: "CP09/CP09A", type: "Shop Drawing", title: "Central Distribution Warehouse Slab Jointing & Saw-Cut Layout Plan", date: "2026-12-07", status: "Under Review" },
+      { ref: "PECC-CP01-RFA-064", pkg: "CP01", type: "RFA", title: "Zone 2 Gravel Bedding (GB) Source Quarry & Sieve Analysis Approval", date: "2026-12-06", status: "Approved" },
+      { ref: "PECC-CP13A-RFI-012", pkg: "CP13A", type: "RFI", title: "Invert Elevation Clarification at North Perimeter Box Culvert Crossing", date: "2026-12-05", status: "On Hold / For Revision" },
+      { ref: "PECC-CP02-RFA-052", pkg: "CP02", type: "RFA", title: "Anchor Bolt & Base Plate Grouting Method Statement (Non-Shrink Grout)", date: "2026-12-04", status: "Approved" },
+      { ref: "PECC-CP09-MAT-018", pkg: "CP09/CP09A", type: "Material Submittal", title: "Metallic Dry-Shake Floor Hardener & Curing Compound Technical Data", date: "2026-12-02", status: "Under Review" }
+    ];
+
+    let catalogLineItems = [
+      { code: "MAT-001", name: "Deformed Reinforcing Steel Bars (Grade 60 — 16mm, 20mm, 25mm)", stock: 142.5, minStock: 50, unit: "MT", pkg: "CP01 / CP02" },
+      { code: "MAT-002", name: "Ready-Mix Concrete Allocation (4,000 PSI & 4,500 PSI Pump Mix)", stock: 680, minStock: 250, unit: "cu.m", pkg: "CP02 / CP09/CP09A" },
+      { code: "MAT-003", name: "Gravel Bedding (G1 / GB) & Zone 2 Selected Engineered Backfill", stock: 410, minStock: 450, unit: "cu.m", pkg: "CP01 / CP13A" },
+      { code: "MAT-004", name: "ASTM F1554 Grade 55 Anchor Bolts & A36 Base Plates (Pre-Assembled)", stock: 184, minStock: 60, unit: "sets", pkg: "CP01 / CP02" },
+      { code: "MAT-005", name: "Armored Expansion Joint Profiles & Dowel Baskets (Warehouse Slab)", stock: 95, minStock: 150, unit: "ln.m", pkg: "CP09/CP09A" }
+    ];
+
+    let withdrawalRequests = [
+      { id: "WDR-2026-084", code: "MAT-002", item: "Ready-Mix Concrete (4,500 PSI Pump Mix)", qty: 120, unit: "cu.m", pkg: "CP02", workFront: "Production & Packing Slab Pour", requestedBy: "Engr. J. De Leon", date: "2026-12-17", status: "Pending" },
+      { id: "WDR-2026-085", code: "MAT-001", item: "Deformed Rebar Grade 60 (20mm)", qty: 18.5, unit: "MT", pkg: "CP09/CP09A", workFront: "CDW East Dock Leveler Pits", requestedBy: "Site Foreman — CP09A", date: "2026-12-17", status: "Pending" },
+      { id: "WDR-2026-086", code: "MAT-005", item: "Armored Expansion Joint Profiles", qty: 60, unit: "ln.m", pkg: "CP09/CP09A", workFront: "Warehouse Bays A–C", requestedBy: "Site Engineer — CP09A", date: "2026-12-16", status: "Pending" },
+      { id: "WDR-2026-081", code: "MAT-003", item: "Gravel Bedding (GB)", qty: 140, unit: "cu.m", pkg: "CP01", workFront: "Zone 2 Sub-Base Compaction", requestedBy: "Engr. J. De Leon", date: "2026-12-15", approvedBy: "Engr. J. Cabrera Jr.", status: "Approved" },
+      { id: "WDR-2026-082", code: "MAT-004", item: "ASTM F1554 Anchor Bolts & Base Plates", qty: 48, unit: "sets", pkg: "CP02", workFront: "Main Superstructure Gridlines", requestedBy: "Engr. J. De Leon", date: "2026-12-14", approvedBy: "Engr. J. Cabrera Jr.", status: "Approved" },
+      { id: "WDR-2026-083", code: "MAT-001", item: "Deformed Rebar Grade 60 (16mm & 25mm)", qty: 24.0, unit: "MT", pkg: "CP01", workFront: "Footing & Pedestal Rebar Cage", requestedBy: "Site Engineer — CP01", date: "2026-12-13", approvedBy: "Engr. J. Cabrera Jr.", status: "Approved" }
+    ];
+
+    let activeInventoryView = "catalog";
+    const INV_API_STORAGE_KEY = "NORTHSTAR_WAREHOUSE_API_URL";
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        info: "bg-navy-900 border-slate-700 text-white",
+        success: "bg-emerald-900 border-emerald-700 text-emerald-50",
+        amber: "bg-amber-500 border-amber-600 text-navy-950 font-semibold"
+      };
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid fa-circle-info"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function triggerExternalLink(label) {
+      showToast(`Opening connected workspace: ${label}`, "amber");
+    }
+
+    function renderAerialGallery(zoneFilter = "all") {
+      const grid = document.getElementById("aerial-grid");
+      const filtered = zoneFilter === "all"
+        ? aerialPhotos
+        : aerialPhotos.filter(p => p.zone === zoneFilter);
+
+      grid.innerHTML = filtered.map(photo => {
+        const imgSrc = formatImageUrl(photo.img);
+        return `
+          <article onclick="openAerialModal(${photo.id})" class="group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg hover:border-amber-500/70 transition flex flex-col">
+            <div class="relative h-52 bg-slate-900 overflow-hidden">
+              <img src="${imgSrc}" alt="${photo.title}" loading="lazy" onerror="this.src='https://placehold.co/800x500/0b1426/f59e0b?text=Aerial+Site+Capture'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-navy-950/85 backdrop-blur-xs border border-slate-700 text-amber-400 font-mono text-[11px] font-semibold">
+                ${photo.zone}
+              </span>
+              <span class="absolute top-3 right-3 px-2 py-1 rounded-md bg-black/60 text-slate-200 font-mono text-[10px]">
+                ${photo.altitude}
+              </span>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-slate-200">
+                <span class="font-mono text-[11px]"><i class="fa-regular fa-calendar mr-1 text-amber-400"></i>${photo.date}</span>
+                <span class="w-7 h-7 rounded-full bg-amber-500 text-navy-950 flex items-center justify-center opacity-90 group-hover:scale-110 transition">
+                  <i class="fa-solid fa-expand text-xs"></i>
+                </span>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-base text-slate-900 group-hover:text-amber-600 transition">
+                  ${photo.title}
+                </h3>
+                <p class="text-xs text-slate-600 mt-1.5 line-clamp-2 leading-relaxed">
+                  ${photo.desc}
+                </p>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-500">
+                <span>UAV SURVEY • TECO MBL</span>
+                <span class="text-amber-600 font-semibold">Inspect Photo →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".aerial-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".aerial-filter-btn").forEach(b => {
+          b.classList.remove("bg-navy-900", "text-white", "shadow-sm");
+          b.classList.add("bg-white", "text-slate-700", "border", "border-slate-200");
+        });
+        btn.classList.remove("bg-white", "text-slate-700", "border", "border-slate-200");
+        btn.classList.add("bg-navy-900", "text-white", "shadow-sm");
+        renderAerialGallery(btn.dataset.zone);
+      });
+    });
+
+    function openAerialModal(id) {
+      const photo = aerialPhotos.find(p => p.id === id);
+      if (!photo) return;
+      document.getElementById("modal-aerial-zone").textContent = `${photo.zone} • ${photo.altitude}`;
+      document.getElementById("modal-aerial-title").textContent = photo.title;
+      document.getElementById("modal-aerial-img").src = formatImageUrl(photo.img);
+      document.getElementById("modal-aerial-desc").textContent = photo.desc;
+      document.getElementById("modal-aerial-date").textContent = `Captured: ${photo.date}`;
+      document.getElementById("aerial-modal").classList.remove("hidden");
+    }
+
+    function closeAerialModal() {
+      document.getElementById("aerial-modal").classList.add("hidden");
+    }
+
+    function selectPackage(pkgKey) {
+      const pkg = constructionPackages[pkgKey];
+      if (!pkg) return;
+
+      document.querySelectorAll(".pkg-tab").forEach(tab => {
+        tab.classList.remove("bg-navy-900", "text-white", "shadow");
+        tab.classList.add("text-slate-700");
+      });
+      const activeTab = document.getElementById(`tab-${pkgKey}`);
+      if (activeTab) {
+        activeTab.classList.remove("text-slate-700");
+        activeTab.classList.add("bg-navy-900", "text-white", "shadow");
+      }
+
+      const panel = document.getElementById("package-detail-panel");
+      panel.innerHTML = `
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-navy-900 text-amber-400 font-mono font-bold text-sm">
+                ${pkg.code}
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold border ${pkg.statusColor}">
+                ${pkg.status}
+              </span>
+              <span class="text-xs font-mono text-slate-500">
+                <i class="fa-solid fa-location-crosshairs text-amber-600 mr-1"></i>${pkg.zone}
+              </span>
+            </div>
+
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">
+                ${pkg.title}
+              </h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                ${pkg.summary}
+              </p>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+              <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-3">
+                Key Scope Deliverables
+              </h4>
+              <ul class="space-y-2.5">
+                ${pkg.scopeItems.map(item => `
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <i class="fa-solid fa-square-check text-amber-500 mt-1 shrink-0"></i>
+                    <span>${item}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col justify-between bg-slate-900 text-white rounded-xl p-6 border border-slate-800 space-y-6">
+            <div>
+              <div class="text-xs font-mono uppercase tracking-wider text-amber-400 mb-4">
+                Assigned PECC Project Team
+              </div>
+              <div class="space-y-3.5">
+                ${pkg.leads.map(lead => `
+                  <div class="flex items-center gap-3 bg-slate-800/80 p-3 rounded-xl border border-slate-700/80">
+                    <div class="w-9 h-9 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 font-display font-bold text-xs flex items-center justify-center shrink-0">
+                      ${lead.initials}
+                    </div>
+                    <div>
+                      <div class="text-sm font-semibold text-white">${lead.name}</div>
+                      <div class="text-xs text-slate-400">${lead.role}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 space-y-2.5">
+              <div class="text-xs font-mono uppercase tracking-wider text-slate-400">
+                Package Controls &amp; Drawings
+              </div>
+              <button onclick="triggerExternalLink('Basecamp: ${pkg.drawingFolder}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition cursor-pointer">
+                <span><i class="fa-solid fa-folder-open text-amber-400 mr-2"></i>${pkg.drawingFolder}</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-slate-400"></i>
+              </button>
+              <button onclick="triggerExternalLink('Primavera / MS Project Schedule: ${pkg.scheduleCode}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-950 text-xs font-bold transition cursor-pointer">
+                <span><i class="fa-solid fa-calendar-week mr-2"></i>Baseline &amp; Lookahead (${pkg.scheduleCode})</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getStatusBadge(status) {
+      if (status === "Approved") {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Approved</span>`;
+      }
+      if (status === "Under Review") {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Under Review</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800"><span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>${status}</span>`;
+    }
+
+    function renderSubmittalTable() {
+      const searchVal = document.getElementById("log-search").value.toLowerCase();
+      const pkgVal = document.getElementById("filter-log-pkg").value;
+      const typeVal = document.getElementById("filter-log-type").value;
+      const statusVal = document.getElementById("filter-log-status").value;
+
+      const filtered = submittalLogs.filter(item => {
+        const matchesSearch = item.ref.toLowerCase().includes(searchVal) ||
+                              item.title.toLowerCase().includes(searchVal) ||
+                              item.type.toLowerCase().includes(searchVal);
+        const matchesPkg = pkgVal === "all" || item.pkg === pkgVal;
+        const matchesType = typeVal === "all" || item.type === typeVal;
+        const matchesStatus = statusVal === "all" || item.status === statusVal;
+        return matchesSearch && matchesPkg && matchesType && matchesStatus;
+      });
+
+      const tbody = document.getElementById("submittal-table-body");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 text-center text-sm text-slate-500">
+              No matching submittals or RFIs found. Adjust filters or log a new entry.
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = filtered.map(row => `
+          <tr class="hover:bg-slate-50/90 transition">
+            <td class="py-3.5 px-4 font-mono font-semibold text-xs text-navy-900 whitespace-nowrap">${row.ref}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-xs font-semibold text-slate-700">${row.pkg}</span>
+            </td>
+            <td class="py-3.5 px-4 text-xs font-medium text-slate-600 whitespace-nowrap">${row.type}</td>
+            <td class="py-3.5 px-4 text-slate-800 font-medium min-w-[260px]">${row.title}</td>
+            <td class="py-3.5 px-4 font-mono text-xs text-slate-500 whitespace-nowrap">${row.date}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">${getStatusBadge(row.status)}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <button onclick="triggerExternalLink('Document PDF: ${row.ref}')" class="p-2 rounded-lg text-slate-500 hover:text-amber-600 hover:bg-amber-50 transition cursor-pointer" title="View Attachment">
+                <i class="fa-solid fa-file-pdf"></i>
+              </button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("log-count-label").textContent = `Showing ${filtered.length} of ${submittalLogs.length} logged records`;
+    }
+
+    ["log-search", "filter-log-pkg", "filter-log-type", "filter-log-status"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderSubmittalTable);
+      document.getElementById(id).addEventListener("change", renderSubmittalTable);
+    });
+
+    function openSubmittalModal() {
+      document.getElementById("submittal-modal").classList.remove("hidden");
+    }
+
+    function closeSubmittalModal() {
+      document.getElementById("submittal-modal").classList.add("hidden");
+    }
+
+    document.getElementById("submittal-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const today = new Date().toISOString().split("T")[0];
+      const newEntry = {
+        ref: document.getElementById("input-ref").value.trim().toUpperCase(),
+        pkg: document.getElementById("input-pkg").value,
+        type: document.getElementById("input-type").value,
+        title: document.getElementById("input-title").value.trim(),
+        date: today,
+        status: document.getElementById("input-status").value
+      };
+      submittalLogs.unshift(newEntry);
+      renderSubmittalTable();
+      e.target.reset();
+      closeSubmittalModal();
+      showToast(`Logged ${newEntry.ref} into the internal register.`, "success");
+    });
+
+    function getLowStockItems() {
+      return catalogLineItems.filter(item => item.stock <= item.minStock);
+    }
+
+    function setLiveBadgeState(stateText, mode = "preview") {
+      const badge = document.getElementById("inv-live-badge");
+      if (!badge) return;
+      if (mode === "live") {
+        badge.className = "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold";
+      } else if (mode === "warn") {
+        badge.className = "px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold";
+      } else {
+        badge.className = "px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold";
+      }
+      badge.textContent = stateText;
+    }
+
+    function setSyncMetaText(text) {
+      const el = document.getElementById("inv-sync-meta");
+      if (el) el.textContent = text;
+    }
+
+    function renderInventoryKpis() {
+      const lowStockCount = getLowStockItems().length;
+      const pendingCount = withdrawalRequests.filter(w => w.status === "Pending").length;
+      const approvedCount = withdrawalRequests.filter(w => w.status === "Approved").length;
+
+      const cards = [
+        { view: "catalog", label: "Catalog Line Items", count: catalogLineItems.length, sub: "Tracked warehouse & yard SKUs", accent: "border-l-slate-700", badge: "text-slate-700" },
+        { view: "low-stock", label: "Low Stock Alerts", count: lowStockCount, sub: "At or below reorder threshold", accent: lowStockCount > 0 ? "border-l-rose-500" : "border-l-emerald-500", badge: lowStockCount > 0 ? "text-rose-600" : "text-emerald-600" },
+        { view: "pending", label: "Pending Withdrawals", count: pendingCount, sub: "Awaiting release / approval", accent: "border-l-amber-500", badge: "text-amber-600" },
+        { view: "approved", label: "Approved Withdrawals", count: approvedCount, sub: "Cleared for site issuance", accent: "border-l-emerald-500", badge: "text-emerald-600" }
+      ];
+
+      document.getElementById("inv-kpi-grid").innerHTML = cards.map(c => `
+        <button type="button" onclick="setInventoryView('${c.view}')" class="text-left bg-white hover:border-amber-500 rounded-xl border border-slate-200 border-l-4 ${c.accent} p-4 shadow-xs transition cursor-pointer">
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-500">${c.label}</div>
+          <div class="font-display font-bold text-2xl ${c.badge} mt-1">${c.count}</div>
+          <p class="text-xs text-slate-600 mt-1">${c.sub}</p>
+        </button>
+      `).join("");
+    }
+
+    function setInventoryView(view) {
+      activeInventoryView = view;
+      document.querySelectorAll(".inv-tab-btn").forEach(btn => {
+        const isActive = btn.dataset.invView === view;
+        btn.className = isActive
+          ? "inv-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-navy-900 text-white shadow-xs transition cursor-pointer"
+          : "inv-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer";
+      });
+      renderInventoryTable();
+    }
+
+    function renderInventoryTable() {
+      const q = (document.getElementById("inv-search-input")?.value || "").toLowerCase().trim();
+      const thead = document.getElementById("inv-table-head");
+      const tbody = document.getElementById("inv-table-body");
+
+      if (activeInventoryView === "catalog" || activeInventoryView === "low-stock") {
+        const source = activeInventoryView === "low-stock" ? getLowStockItems() : catalogLineItems;
+        const rows = source.filter(i =>
+          i.code.toLowerCase().includes(q) ||
+          i.name.toLowerCase().includes(q) ||
+          i.pkg.toLowerCase().includes(q)
+        );
+
+        thead.innerHTML = `
+          <tr>
+            <th class="py-3.5 px-4">Item Code</th>
+            <th class="py-3.5 px-4">Catalog Line Item</th>
+            <th class="py-3.5 px-4">On-Hand Stock</th>
+            <th class="py-3.5 px-4">Min. Threshold</th>
+            <th class="py-3.5 px-4">Package</th>
+            <th class="py-3.5 px-4">Stock Alert</th>
+          </tr>
+        `;
+
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-sm text-slate-500">No ${activeInventoryView === "low-stock" ? "low stock alerts" : "catalog line items"} match your filter.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = rows.map(item => {
+          const isLow = item.stock <= item.minStock;
+          const statusBadge = isLow
+            ? `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">Low Stock Alert</span>`
+            : `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Above Min.</span>`;
+          return `
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-3.5 px-4 font-mono font-semibold text-xs text-navy-900 whitespace-nowrap">${item.code}</td>
+              <td class="py-3.5 px-4 font-medium text-slate-800">${item.name}</td>
+              <td class="py-3.5 px-4 font-mono font-bold text-slate-900 whitespace-nowrap">${item.stock.toLocaleString()} ${item.unit}</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-slate-500 whitespace-nowrap">${item.minStock.toLocaleString()} ${item.unit}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-xs text-slate-700">${item.pkg}</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap">${statusBadge}</td>
+            </tr>
+          `;
+        }).join("");
+        return;
+      }
+
+      const targetStatus = activeInventoryView === "pending" ? "Pending" : "Approved";
+      const rows = withdrawalRequests.filter(w =>
+        w.status === targetStatus && (
+          w.id.toLowerCase().includes(q) ||
+          w.code.toLowerCase().includes(q) ||
+          w.item.toLowerCase().includes(q) ||
+          w.pkg.toLowerCase().includes(q) ||
+          w.workFront.toLowerCase().includes(q)
+        )
+      );
+
+      thead.innerHTML = `
+        <tr>
+          <th class="py-3.5 px-4">Request ID</th>
+          <th class="py-3.5 px-4">Material</th>
+          <th class="py-3.5 px-4">Qty</th>
+          <th class="py-3.5 px-4">Package &amp; Work Front</th>
+          <th class="py-3.5 px-4">${targetStatus === "Pending" ? "Requested By" : "Approved By"}</th>
+          <th class="py-3.5 px-4">Date</th>
+        </tr>
+      `;
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-sm text-slate-500">No ${targetStatus.toLowerCase()} withdrawals match your filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(w => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3.5 px-4 font-mono font-semibold text-xs text-navy-900 whitespace-nowrap">${w.id}</td>
+          <td class="py-3.5 px-4 font-medium text-slate-800"><span class="font-mono text-xs text-slate-500 mr-1.5">${w.code}</span>${w.item}</td>
+          <td class="py-3.5 px-4 font-mono font-bold text-slate-900 whitespace-nowrap">${w.qty.toLocaleString()} ${w.unit}</td>
+          <td class="py-3.5 px-4 text-xs text-slate-700"><span class="font-mono font-semibold px-2 py-0.5 rounded bg-slate-100 border border-slate-200 mr-1.5">${w.pkg}</span>${w.workFront}</td>
+          <td class="py-3.5 px-4 text-xs text-slate-700 whitespace-nowrap">${targetStatus === "Pending" ? w.requestedBy : (w.approvedBy || "PECC Site Control")}</td>
+          <td class="py-3.5 px-4 font-mono text-xs text-slate-500 whitespace-nowrap">${w.date}</td>
+        </tr>
+      `).join("");
+    }
+
+    function getWarehouseApiUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = (params.get("api") || "").trim();
+      if (fromQuery) {
+        localStorage.setItem(INV_API_STORAGE_KEY, fromQuery);
+        return fromQuery;
+      }
+      return (localStorage.getItem(INV_API_STORAGE_KEY) || "").trim();
+    }
+
+    function promptWarehouseApiUrl() {
+      const current = getWarehouseApiUrl();
+      const entered = window.prompt(
+        "Paste your Project Northstar Google Apps Script Web App (/exec) URL for live inventory sync:",
+        current
+      );
+      if (entered === null) return;
+      const cleaned = entered.trim();
+      if (cleaned) {
+        localStorage.setItem(INV_API_STORAGE_KEY, cleaned);
+        showToast("Saved live Apps Script API URL. Syncing...", "success");
+        syncLiveInventory(true);
+      } else {
+        localStorage.removeItem(INV_API_STORAGE_KEY);
+        setLiveBadgeState("Preview Mode", "preview");
+        setSyncMetaText("Catalog line items, low stock alerts, and pending or approved withdrawals across PECC active packages.");
+        showToast("Cleared API URL. Showing preview data.", "info");
+        renderInventoryKpis();
+        renderInventoryTable();
+      }
+    }
+
+    function pickArray(candidates) {
+      for (const c of candidates) {
+        if (Array.isArray(c)) return c;
+      }
+      return null;
+    }
+
+    function normalizeLivePayload(payload) {
+      const roots = [
+        payload,
+        payload && payload.data,
+        payload && payload.state,
+        payload && payload.result,
+        payload && payload.data && payload.data.state
+      ].filter(Boolean);
+
+      const rawCatalog = pickArray(roots.flatMap(r => [
+        r.catalog, r.catalogItems, r.materialCatalog, r.items, r.inventory, r.materials, r.products
+      ]));
+
+      const rawPending = pickArray(roots.flatMap(r => [r.pendingWithdrawals, r.pending])) || [];
+      const rawApproved = pickArray(roots.flatMap(r => [r.approvedWithdrawals, r.approved])) || [];
+
+      const rawWithdrawals = pickArray(roots.flatMap(r => [
+        r.withdrawals, r.withdrawalLogs, r.requests, r.materialRequests, r.transactions
+      ])) || (rawPending.length || rawApproved.length ? [...rawPending, ...rawApproved] : null);
+
+      let foundAny = false;
+
+      if (rawCatalog) {
+        foundAny = true;
+        catalogLineItems = rawCatalog.map((row, idx) => ({
+          code: String(row.code || row.itemCode || row.sku || row.id || `MAT-${String(idx + 1).padStart(3, "0")}`).trim(),
+          name: String(row.name || row.item || row.material || row.description || row.title || "Catalog Item").trim(),
+          stock: Number(row.stock ?? row.currentStock ?? row.onHand ?? row.balance ?? row.qty ?? row.quantity ?? 0) || 0,
+          minStock: Number(row.minStock ?? row.reorderLevel ?? row.reorderPoint ?? row.minQty ?? row.threshold ?? 0) || 0,
+          unit: String(row.unit || row.uom || "pcs").trim(),
+          pkg: String(row.pkg || row.package || row.allocation || row.zone || "All Packages").trim()
+        }));
+      }
+
+      if (rawWithdrawals) {
+        foundAny = true;
+        const filteredTx = rawWithdrawals.filter(t => {
+          const kind = String(t.type || t.action || t.entryType || t.category || "withdrawal").toLowerCase();
+          return !kind.includes("delivery") && !kind.includes("incoming") && !kind.includes("catalog");
+        });
+        withdrawalRequests = filteredTx.map((row, idx) => {
+          const rawStatus = String(row.status || row.approvalStatus || row.state || "Pending").trim().toLowerCase();
+          const status = rawStatus.includes("approv") || rawStatus.includes("issued") || rawStatus.includes("released") ? "Approved" : "Pending";
+          return {
+            id: String(row.id || row.requestId || row.withdrawalId || row.ref || `WDR-${idx + 1}`).trim(),
+            code: String(row.code || row.itemCode || row.sku || "MAT").trim(),
+            item: String(row.item || row.name || row.material || row.description || "Material Withdrawal").trim(),
+            qty: Number(row.qty ?? row.quantity ?? row.amount ?? 0) || 0,
+            unit: String(row.unit || row.uom || "pcs").trim(),
+            pkg: String(row.pkg || row.package || row.allocation || "CP02").trim(),
+            workFront: String(row.workFront || row.location || row.purpose || row.notes || "Site Operations").trim(),
+            requestedBy: String(row.requestedBy || row.requester || row.by || "Site Team").trim(),
+            approvedBy: String(row.approvedBy || row.approver || row.checkedBy || "PECC Site Control").trim(),
+            date: String(row.date || row.timestamp || row.createdAt || "").slice(0, 10),
+            status
+          };
+        });
+      }
+
+      return { foundAny, keys: roots.length ? Object.keys(roots[0]) : [] };
+    }
+
+    async function syncLiveInventory(notify = false) {
+      const apiUrl = getWarehouseApiUrl();
+      if (!apiUrl) {
+        setLiveBadgeState("Preview Mode — Set API Link", "preview");
+        renderInventoryKpis();
+        renderInventoryTable();
+        return;
+      }
+
+      const icon = document.getElementById("inv-refresh-icon");
+      if (icon) icon.classList.add("fa-spin");
+
+      try {
+        const sep = apiUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${apiUrl}${sep}action=getState&_t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        const { foundAny, keys } = normalizeLivePayload(payload);
+        const nowLabel = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+        if (foundAny) {
+          setLiveBadgeState(`Live Synced • ${nowLabel}`, "live");
+          setSyncMetaText(`Live sheet data synced at ${nowLabel} (${catalogLineItems.length} catalog items, ${withdrawalRequests.length} withdrawals).`);
+          if (notify) showToast("Live warehouse data synced from Google Sheets.", "success");
+        } else {
+          setLiveBadgeState("Connected — Check JSON Keys", "warn");
+          setSyncMetaText(`Connected to API, but top-level keys [${keys.join(", ")}] did not match expected catalog/withdrawal arrays.`);
+          if (notify) showToast(`Connected, but keys [${keys.join(", ")}] need mapping.`, "amber");
+        }
+
+        renderInventoryKpis();
+        renderInventoryTable();
+      } catch (err) {
+        setLiveBadgeState("Sync Retry Needed", "warn");
+        setSyncMetaText(`Could not read live sheet (${err.message}). Check Apps Script Web App access ("Anyone") or click Sync Live.`);
+        if (notify) showToast(`Live sync check failed (${err.message}).`, "amber");
+      } finally {
+        if (icon) icon.classList.remove("fa-spin");
+      }
+    }
+
+    document.querySelectorAll(".inv-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => setInventoryView(btn.dataset.invView));
+    });
+    document.getElementById("inv-search-input").addEventListener("input", renderInventoryTable);
+
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+
+    document.querySelectorAll("#mobile-menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.add("hidden");
+      });
+    });
+
+    ["aerial-modal", "submittal-modal"].forEach(modalId => {
+      const el = document.getElementById(modalId);
+      el.addEventListener("click", (e) => {
+        if (e.target === el) el.classList.add("hidden");
+      });
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAerialGallery("all");
+      selectPackage("CP01");
+      renderSubmittalTable();
+      renderInventoryKpis();
+      renderInventoryTable();
+      syncLiveInventory(false);
+    });
+  </script>
+</body>
+</html>
