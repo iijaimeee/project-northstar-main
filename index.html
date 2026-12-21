@@ -310,29 +310,46 @@
 
     <!-- 3. CONSTRUCTION PACKAGES BREAKDOWN -->
     <section id="construction-packages" aria-labelledby="packages-heading" class="space-y-6 pt-4 border-t border-slate-200">
-      <div class="flex flex-col gap-4">
-        <div>
-          <div class="flex items-center gap-2 text-xs font-mono font-semibold text-amber-600 uppercase tracking-wider">
-            <i class="fa-solid fa-diagram-project"></i>
-            <span>Work Breakdown &amp; Progress</span>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-3">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-amber-600 uppercase tracking-wider">
+              <i class="fa-solid fa-diagram-project"></i>
+              <span>Work Breakdown, Variance &amp; S-Curve Controls</span>
+              <span id="pkg-lock-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold">
+                <i class="fa-solid fa-lock mr-1"></i>Locked
+              </span>
+            </div>
+            <h2 id="packages-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+              Construction Packages Breakdown
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Unlock with password to edit Planned %, Actual %, Start Date, and Target End Date. Variance (% &amp; days) and the Planned vs. Actual S-curve update automatically.
+            </p>
           </div>
-          <h2 id="packages-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
-            Construction Packages Breakdown
-          </h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Select a contract package to view schedule dates, completion progress, and site photo documentation.
-          </p>
+
+          <div role="tablist" class="inline-flex flex-wrap bg-slate-200/80 p-1 rounded-xl border border-slate-300/70 gap-1">
+            <button onclick="selectPackage('CP01')" id="tab-CP01" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold bg-navy-900 text-white shadow transition cursor-pointer">CP01</button>
+            <button onclick="selectPackage('CP02')" id="tab-CP02" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP02</button>
+            <button onclick="selectPackage('CP02-ADD')" id="tab-CP02-ADD" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP02 Add'l</button>
+            <button onclick="selectPackage('CP09A')" id="tab-CP09A" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP09A</button>
+            <button onclick="selectPackage('CP05')" id="tab-CP05" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP05</button>
+            <button onclick="selectPackage('CP06')" id="tab-CP06" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP06</button>
+            <button onclick="selectPackage('CP13A')" id="tab-CP13A" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP13A</button>
+            <button onclick="selectPackage('CP13B')" id="tab-CP13B" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP13B</button>
+          </div>
         </div>
 
-        <div role="tablist" class="inline-flex flex-wrap bg-slate-200/80 p-1 rounded-xl border border-slate-300/70 gap-1">
-          <button onclick="selectPackage('CP01')" id="tab-CP01" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold bg-navy-900 text-white shadow transition cursor-pointer">CP01</button>
-          <button onclick="selectPackage('CP02')" id="tab-CP02" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP02</button>
-          <button onclick="selectPackage('CP02-ADD')" id="tab-CP02-ADD" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP02 Add'l</button>
-          <button onclick="selectPackage('CP09A')" id="tab-CP09A" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP09A</button>
-          <button onclick="selectPackage('CP05')" id="tab-CP05" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP05</button>
-          <button onclick="selectPackage('CP06')" id="tab-CP06" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP06</button>
-          <button onclick="selectPackage('CP13A')" id="tab-CP13A" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP13A</button>
-          <button onclick="selectPackage('CP13B')" id="tab-CP13B" class="pkg-tab px-3 py-2 rounded-lg text-xs font-mono font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">CP13B</button>
+        <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+          <button type="button" id="pkg-auth-btn" onclick="togglePackageEditAuth()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer">
+            <i class="fa-solid fa-key text-amber-400"></i> Unlock Editing
+          </button>
+          <button type="button" id="pkg-change-pass-btn" onclick="openPasswordModal('change')" class="hidden inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer">
+            <i class="fa-solid fa-shield-halved text-amber-600"></i> Change Password
+          </button>
+          <button type="button" id="pkg-reset-btn" onclick="resetPackagesToDefaults()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer">
+            <i class="fa-solid fa-rotate-left text-amber-600"></i> Reset Defaults
+          </button>
         </div>
       </div>
 
@@ -528,9 +545,190 @@
     </div>
   </div>
 
+  <!-- MODAL 2: PACKAGE EDIT PASSWORD GATE -->
+  <div id="pkg-auth-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 bg-navy-950 text-white flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-lock text-amber-400"></i>
+          <h3 id="pkg-auth-modal-title" class="font-display font-bold text-base">Unlock Package Editing</h3>
+        </div>
+        <button type="button" onclick="closePasswordModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="pkg-auth-form" onsubmit="handlePasswordSubmit(event)" class="p-5 space-y-4">
+        <div id="pkg-auth-current-wrap">
+          <label for="pkg-auth-current" class="block text-xs font-mono uppercase tracking-wider text-slate-600">Password</label>
+          <input id="pkg-auth-current" type="password" required autocomplete="current-password"
+            placeholder="Enter edit password (default: PECC2026)"
+            class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+
+        <div id="pkg-auth-new-wrap" class="hidden">
+          <label for="pkg-auth-new" class="block text-xs font-mono uppercase tracking-wider text-slate-600">New Password</label>
+          <input id="pkg-auth-new" type="password" minlength="4" autocomplete="new-password"
+            placeholder="At least 4 characters"
+            class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+
+        <p id="pkg-auth-error" class="hidden text-xs font-medium text-rose-600"></p>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closePasswordModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100 cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" id="pkg-auth-submit" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold cursor-pointer">
+            Unlock
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     const DEFAULT_SUBMITTAL_API_URL = "https://script.google.com/macros/s/AKfycbxr3w-9t4bhe-3ed77Tl0KMNueqlr6T-TI762RambfStGXBEIMP-UzgBDY64FYt9-F3/exec";
     const DEFAULT_WAREHOUSE_API_URL = "https://script.google.com/macros/s/AKfycbxlZI574JijJK9VDFBwrpX6nr2_GQCjfn83Xeg-99Y4VKmPOs_BJwZhlzwKPO5MSr-PYw/exec";
+    const PACKAGE_STORAGE_KEY = "pecc_northstar_pkg_schedules_v1";
+    const PACKAGE_AUTH_KEY = "pecc_northstar_pkg_auth_v1";
+    const DEFAULT_PKG_PASSWORD = "PECC2026";
+
+    let isPackageEditingUnlocked = false;
+    let passwordModalMode = "unlock";
+
+    async function hashPassword(pw) {
+      const str = String(pw || "");
+      if (window.crypto && window.crypto.subtle) {
+        const buf = new TextEncoder().encode(str);
+        const digest = await window.crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      // Fallback for non-HTTPS local previews
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return `fnv1a_${(h >>> 0).toString(16)}`;
+    }
+
+    async function getStoredPasswordHash() {
+      const existing = localStorage.getItem(PACKAGE_AUTH_KEY);
+      if (existing) return existing;
+      const defaultHash = await hashPassword(DEFAULT_PKG_PASSWORD);
+      localStorage.setItem(PACKAGE_AUTH_KEY, defaultHash);
+      return defaultHash;
+    }
+
+    function syncPackageAuthUi() {
+      const badge = document.getElementById("pkg-lock-badge");
+      const authBtn = document.getElementById("pkg-auth-btn");
+      const changeBtn = document.getElementById("pkg-change-pass-btn");
+      const resetBtn = document.getElementById("pkg-reset-btn");
+
+      if (badge) {
+        badge.className = isPackageEditingUnlocked
+          ? "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold"
+          : "px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold";
+        badge.innerHTML = isPackageEditingUnlocked
+          ? '<i class="fa-solid fa-lock-open mr-1"></i>Editing Unlocked'
+          : '<i class="fa-solid fa-lock mr-1"></i>Locked';
+      }
+      if (authBtn) {
+        authBtn.innerHTML = isPackageEditingUnlocked
+          ? '<i class="fa-solid fa-lock text-amber-400"></i> Lock Editing'
+          : '<i class="fa-solid fa-key text-amber-400"></i> Unlock Editing';
+      }
+      if (changeBtn) {
+        changeBtn.classList.toggle("hidden", !isPackageEditingUnlocked);
+      }
+      if (resetBtn) {
+        resetBtn.disabled = !isPackageEditingUnlocked;
+        resetBtn.classList.toggle("opacity-50", !isPackageEditingUnlocked);
+        resetBtn.classList.toggle("pointer-events-none", !isPackageEditingUnlocked);
+      }
+    }
+
+    function openPasswordModal(mode = "unlock") {
+      passwordModalMode = mode;
+      const modal = document.getElementById("pkg-auth-modal");
+      const title = document.getElementById("pkg-auth-modal-title");
+      const newWrap = document.getElementById("pkg-auth-new-wrap");
+      const newInput = document.getElementById("pkg-auth-new");
+      const curInput = document.getElementById("pkg-auth-current");
+      const errEl = document.getElementById("pkg-auth-error");
+      const submitBtn = document.getElementById("pkg-auth-submit");
+
+      errEl.classList.add("hidden");
+      errEl.textContent = "";
+      curInput.value = "";
+      newInput.value = "";
+
+      if (mode === "change") {
+        title.textContent = "Change Package Edit Password";
+        newWrap.classList.remove("hidden");
+        newInput.required = true;
+        submitBtn.textContent = "Update Password";
+      } else {
+        title.textContent = "Unlock Package Editing";
+        newWrap.classList.add("hidden");
+        newInput.required = false;
+        submitBtn.textContent = "Unlock";
+      }
+
+      modal.classList.remove("hidden");
+      setTimeout(() => curInput.focus(), 50);
+    }
+
+    function closePasswordModal() {
+      document.getElementById("pkg-auth-modal").classList.add("hidden");
+    }
+
+    async function handlePasswordSubmit(e) {
+      e.preventDefault();
+      const curVal = document.getElementById("pkg-auth-current").value;
+      const newVal = document.getElementById("pkg-auth-new").value;
+      const errEl = document.getElementById("pkg-auth-error");
+      const storedHash = await getStoredPasswordHash();
+      const curHash = await hashPassword(curVal);
+
+      if (curHash !== storedHash) {
+        errEl.textContent = "Incorrect password. Try again.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      if (passwordModalMode === "change") {
+        if (newVal.trim().length < 4) {
+          errEl.textContent = "New password must be at least 4 characters.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        const nextHash = await hashPassword(newVal.trim());
+        localStorage.setItem(PACKAGE_AUTH_KEY, nextHash);
+        closePasswordModal();
+        showToast("Package edit password updated.", "success");
+        return;
+      }
+
+      isPackageEditingUnlocked = true;
+      closePasswordModal();
+      syncPackageAuthUi();
+      selectPackage(activePackageKey);
+      showToast("Package editing unlocked.", "success");
+    }
+
+    function togglePackageEditAuth() {
+      if (isPackageEditingUnlocked) {
+        isPackageEditingUnlocked = false;
+        syncPackageAuthUi();
+        selectPackage(activePackageKey);
+        showToast("Package editing locked.", "info");
+      } else {
+        openPasswordModal("unlock");
+      }
+    }
 
     function updateHeaderClock() {
       const now = new Date();
@@ -685,104 +883,420 @@
       }
     ];
 
-    const constructionPackages = {
+    const DEFAULT_PACKAGES = {
       "CP01": {
         code: "CP01",
         title: "Site Grading and Permanent Fence/Gate Works",
-        dateStarted: "January 03, 2025",
-        targetCompletion: "December 16, 2025",
-        duration: "713 days",
-        progress: "98.00%",
-        progressNum: 98.00,
-        statusColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
-        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP01+Photo+Template",
-        photoCaption: "Replace src with your CP01 site progress photo."
+        startDate: "2025-01-03",
+        endDate: "2025-12-16",
+        plannedPct: 100.0,
+        actualPct: 98.0
       },
       "CP02": {
         code: "CP02",
         title: "General Construction Works (CSA&P) for Central Distribution Warehouse and Ancillary Buildings",
-        dateStarted: "March 10, 2025",
-        targetCompletion: "January 16, 2027",
-        duration: "678 days",
-        progress: "96.04%",
-        progressNum: 96.04,
-        statusColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
-        photo: "https://drive.google.com/file/d/1Fo_urbK_3izgY8IP_Nc6_UVv7HCqb_oT/view?usp=sharing",
-        photoCaption: "Central Distribution Warehouse — NW Aerial View."
+        startDate: "2025-03-10",
+        endDate: "2027-01-16",
+        plannedPct: 94.5,
+        actualPct: 96.04
       },
       "CP02-ADD": {
         code: "CP02 Additional Works",
         title: "General Construction Works (CSA&P) for Rainwater Harvester Tank",
-        dateStarted: "July 25, 2026",
-        targetCompletion: "December 24, 2026",
-        duration: "153 days",
-        progress: "64.85%",
-        progressNum: 64.85,
-        statusColor: "bg-amber-100 text-amber-800 border-amber-200",
-        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP02+Additional+Works+Photo",
-        photoCaption: "Replace src with your Rainwater Harvester Tank photo."
+        startDate: "2026-07-25",
+        endDate: "2026-12-24",
+        plannedPct: 72.0,
+        actualPct: 64.85
       },
       "CP09A": {
         code: "CP09A",
         title: "General Construction Works (CSA&P) for Production & Packing Building",
-        dateStarted: "October 21, 2026",
-        targetCompletion: "February 28, 2027",
-        duration: "153 days",
-        progress: "63.18%",
-        progressNum: 63.18,
-        statusColor: "bg-amber-100 text-amber-800 border-amber-200",
-        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP09A+Photo+Template",
-        photoCaption: "Replace src with your CP09A site progress photo."
+        startDate: "2026-10-21",
+        endDate: "2027-02-28",
+        plannedPct: 68.5,
+        actualPct: 63.18
       },
       "CP05": {
         code: "CP05",
         title: "Electrical Works for Central Distribution Warehouse & Support Utilities",
-        dateStarted: "July 10, 2025",
-        targetCompletion: "—",
-        duration: "—",
-        progress: "95%",
-        progressNum: 95.0,
-        statusColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
-        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP05+Electrical+Photo+Template",
-        photoCaption: "Replace src with your CP05 electrical works photo."
+        startDate: "2025-07-10",
+        endDate: "2026-12-31",
+        plannedPct: 96.0,
+        actualPct: 95.0
       },
       "CP06": {
         code: "CP06",
         title: "Electronics Works for Central Distribution Warehouse & Support Utilities",
-        dateStarted: "July 10, 2025",
-        targetCompletion: "—",
-        duration: "—",
-        progress: "91.14%",
-        progressNum: 91.14,
-        statusColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
-        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP06+Electronics+Photo",
-        photoCaption: "Replace src with your CP06 CDW electronics photo."
+        startDate: "2025-07-10",
+        endDate: "2026-12-31",
+        plannedPct: 93.0,
+        actualPct: 91.14
       },
       "CP13A": {
         code: "CP13A",
         title: "Electronics Works for Production & Packing Building",
-        dateStarted: "August 10, 2026",
-        targetCompletion: "—",
-        duration: "—",
-        progress: "27.32%",
-        progressNum: 27.32,
-        statusColor: "bg-sky-100 text-sky-800 border-sky-200",
-        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP13A+Electronics+Photo",
-        photoCaption: "Replace src with your CP13A electronics works photo."
+        startDate: "2026-08-10",
+        endDate: "2027-03-15",
+        plannedPct: 35.0,
+        actualPct: 27.32
       },
       "CP13B": {
         code: "CP13B",
         title: "Electronics Works for Production Building Support Structure",
-        dateStarted: "October 20, 2026",
-        targetCompletion: "—",
-        duration: "—",
-        progress: "10.32%",
-        progressNum: 10.32,
-        statusColor: "bg-sky-100 text-sky-800 border-sky-200",
-        photo: "https://placehold.co/800x520/0b1426/f59e0b?text=CP13B+Electronics+Photo",
-        photoCaption: "Replace src with your CP13B Production Building Support Structure photo."
+        startDate: "2026-10-20",
+        endDate: "2027-04-15",
+        plannedPct: 18.0,
+        actualPct: 10.32
       }
     };
+
+    function cloneDefaultPackages() {
+      return JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
+    }
+
+    function loadPackages() {
+      try {
+        const raw = localStorage.getItem(PACKAGE_STORAGE_KEY);
+        if (!raw) return cloneDefaultPackages();
+        const parsed = JSON.parse(raw);
+        const merged = cloneDefaultPackages();
+        Object.keys(merged).forEach(key => {
+          if (parsed && parsed[key]) {
+            merged[key] = { ...merged[key], ...parsed[key] };
+          }
+        });
+        return merged;
+      } catch (_) {
+        return cloneDefaultPackages();
+      }
+    }
+
+    function savePackages() {
+      try {
+        localStorage.setItem(PACKAGE_STORAGE_KEY, JSON.stringify(constructionPackages));
+      } catch (_) {}
+    }
+
+    let constructionPackages = loadPackages();
+    let activePackageKey = "CP01";
+
+    function clampPct(val) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return 0;
+      return Math.max(0, Math.min(100, Number(n.toFixed(2))));
+    }
+
+    function parseIsoDate(iso) {
+      if (!iso) return null;
+      const parts = String(iso).split("-").map(Number);
+      if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+      return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    }
+
+    function formatShortDate(iso) {
+      const d = parseIsoDate(iso);
+      if (!d) return "—";
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    }
+
+    function computePackageMetrics(pkg) {
+      const planned = clampPct(pkg.plannedPct);
+      const actual = clampPct(pkg.actualPct);
+      const variancePct = Number((actual - planned).toFixed(2));
+      const spi = planned > 0 ? Number((actual / planned).toFixed(2)) : null;
+
+      const startD = parseIsoDate(pkg.startDate);
+      const endD = parseIsoDate(pkg.endDate);
+      let durationDays = null;
+      let varianceDays = null;
+
+      if (startD && endD && endD > startD) {
+        durationDays = Math.round((endD - startD) / 86400000);
+        varianceDays = Math.round((variancePct / 100) * durationDays);
+      }
+
+      let statusLabel = "On Track";
+      let statusColor = "bg-emerald-100 text-emerald-800 border-emerald-200";
+
+      if (variancePct < -5) {
+        statusLabel = "Behind Schedule";
+        statusColor = "bg-rose-100 text-rose-800 border-rose-200";
+      } else if (variancePct < 0) {
+        statusLabel = "Minor Slippage";
+        statusColor = "bg-amber-100 text-amber-800 border-amber-200";
+      } else if (variancePct > 0) {
+        statusLabel = "Ahead of Plan";
+        statusColor = "bg-sky-100 text-sky-800 border-sky-200";
+      }
+
+      return { planned, actual, variancePct, spi, durationDays, varianceDays, statusLabel, statusColor };
+    }
+
+    function sCurveValue(t, finalPct) {
+      const clampedT = Math.max(0, Math.min(1, t));
+      const k = 7.5;
+      const raw = 1 / (1 + Math.exp(-k * (clampedT - 0.5)));
+      const minV = 1 / (1 + Math.exp(k * 0.5));
+      const maxV = 1 / (1 + Math.exp(-k * 0.5));
+      const norm = (raw - minV) / (maxV - minV);
+      return Number((norm * finalPct).toFixed(2));
+    }
+
+    function buildSCurveSvg(pkg, metrics) {
+      const width = 560;
+      const height = 270;
+      const padL = 44;
+      const padR = 18;
+      const padT = 18;
+      const padB = 36;
+      const plotW = width - padL - padR;
+      const plotH = height - padT - padB;
+
+      const pointsCount = 11;
+      const plannedPts = [];
+      const actualPts = [];
+
+      const startD = parseIsoDate(pkg.startDate);
+      const endD = parseIsoDate(pkg.endDate);
+      const nowUtc = new Date();
+      const todayUtc = new Date(Date.UTC(nowUtc.getFullYear(), nowUtc.getMonth(), nowUtc.getDate()));
+      let elapsedT = 0.75;
+      if (startD && endD && endD > startD) {
+        elapsedT = Math.max(0.1, Math.min(1, (todayUtc - startD) / (endD - startD)));
+      }
+
+      for (let i = 0; i < pointsCount; i++) {
+        const t = i / (pointsCount - 1);
+        const x = padL + t * plotW;
+
+        const pVal = sCurveValue(t, metrics.planned);
+        const py = padT + plotH - (pVal / 100) * plotH;
+        plannedPts.push(`${x.toFixed(1)},${py.toFixed(1)}`);
+
+        const at = t * elapsedT;
+        const aVal = i === pointsCount - 1 ? metrics.actual : sCurveValue(at / elapsedT, metrics.actual);
+        const ay = padT + plotH - (aVal / 100) * plotH;
+        actualPts.push(`${x.toFixed(1)},${ay.toFixed(1)}`);
+      }
+
+      const gridTicks = [0, 25, 50, 75, 100];
+      const gridLines = gridTicks.map(tick => {
+        const y = padT + plotH - (tick / 100) * plotH;
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="#334155" stroke-dasharray="3 3" stroke-width="1" />
+          <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">${tick}%</text>
+        `;
+      }).join("");
+
+      const lastPlannedCoord = plannedPts[plannedPts.length - 1].split(",");
+      const lastActualCoord = actualPts[actualPts.length - 1].split(",");
+      const actualColor = metrics.variancePct < -5 ? "#fb7185" : (metrics.variancePct < 0 ? "#fbbf24" : "#34d399");
+
+      return `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto block" role="img" aria-label="Planned vs Actual S-Curve for ${pkg.code}">
+          <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#070d19" rx="6" />
+          ${gridLines}
+          <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4" points="${plannedPts.join(" ")}" />
+          <polyline fill="none" stroke="${actualColor}" stroke-width="3" points="${actualPts.join(" ")}" />
+          <circle cx="${lastPlannedCoord[0]}" cy="${lastPlannedCoord[1]}" r="4.5" fill="#38bdf8" stroke="#0b1426" stroke-width="1.5" />
+          <circle cx="${lastActualCoord[0]}" cy="${lastActualCoord[1]}" r="5" fill="${actualColor}" stroke="#0b1426" stroke-width="1.5" />
+          <text x="${padL}" y="${height - 10}" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono, monospace">${formatShortDate(pkg.startDate)}</text>
+          <text x="${width - padR}" y="${height - 10}" text-anchor="end" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono, monospace">${formatShortDate(pkg.endDate)}</text>
+        </svg>
+      `;
+    }
+
+    function updatePackageField(pkgKey, field, rawValue) {
+      if (!isPackageEditingUnlocked) {
+        openPasswordModal("unlock");
+        return;
+      }
+      const pkg = constructionPackages[pkgKey];
+      if (!pkg) return;
+
+      if (field === "plannedPct" || field === "actualPct") {
+        pkg[field] = clampPct(rawValue);
+      } else if (field === "startDate" || field === "endDate") {
+        pkg[field] = rawValue;
+      }
+
+      savePackages();
+      renderPackageCardsGrid();
+      selectPackage(pkgKey);
+    }
+
+    function resetPackagesToDefaults() {
+      if (!isPackageEditingUnlocked) {
+        openPasswordModal("unlock");
+        return;
+      }
+      localStorage.removeItem(PACKAGE_STORAGE_KEY);
+      constructionPackages = cloneDefaultPackages();
+      renderPackageCardsGrid();
+      selectPackage(activePackageKey);
+      showToast("Construction package schedules & percentages reset to defaults.", "info");
+    }
+
+    function renderPackageCardsGrid() {
+      const grid = document.getElementById("package-cards-grid");
+      grid.innerHTML = Object.keys(constructionPackages).map(key => {
+        const pkg = constructionPackages[key];
+        const m = computePackageMetrics(pkg);
+        const varSign = m.variancePct > 0 ? "+" : "";
+        const daysText = m.varianceDays === null ? "—" : `${m.varianceDays > 0 ? "+" : ""}${m.varianceDays}d`;
+
+        return `
+          <div onclick="selectPackage('${key}')" class="cursor-pointer bg-white hover:border-amber-500 border border-slate-200 rounded-xl p-4 transition shadow-xs flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono font-bold text-xs text-navy-900">${pkg.code}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${m.statusColor}">${varSign}${m.variancePct}% (${daysText})</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-800 mt-2 line-clamp-2">${pkg.title}</p>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-600">
+                <span>Act: <strong>${m.actual}%</strong></span>
+                <span>Plan: <strong>${m.planned}%</strong></span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full bg-amber-500" style="width: ${m.actual}%"></div>
+              </div>
+              <p class="text-[11px] text-slate-500 font-mono">${formatShortDate(pkg.startDate)} → ${formatShortDate(pkg.endDate)}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectPackage(pkgKey) {
+      const pkg = constructionPackages[pkgKey];
+      if (!pkg) return;
+      activePackageKey = pkgKey;
+
+      document.querySelectorAll(".pkg-tab").forEach(tab => {
+        tab.classList.remove("bg-navy-900", "text-white", "shadow");
+        tab.classList.add("text-slate-700");
+      });
+      const activeTab = document.getElementById(`tab-${pkgKey}`);
+      if (activeTab) {
+        activeTab.classList.remove("text-slate-700");
+        activeTab.classList.add("bg-navy-900", "text-white", "shadow");
+      }
+
+      const m = computePackageMetrics(pkg);
+      const varSign = m.variancePct > 0 ? "+" : "";
+      const daysLabel = m.varianceDays === null
+        ? "Set valid dates"
+        : `${m.varianceDays > 0 ? "+" : ""}${m.varianceDays} days`;
+      const spiLabel = m.spi === null ? "—" : m.spi.toFixed(2);
+      const durationLabel = m.durationDays === null ? "—" : `${m.durationDays} days`;
+      const disabledAttr = isPackageEditingUnlocked ? "" : "disabled";
+      const inputStateClass = isPackageEditingUnlocked
+        ? "border-slate-300 bg-white text-slate-900"
+        : "border-slate-200 bg-slate-100 text-slate-600 cursor-not-allowed";
+
+      const panel = document.getElementById("package-detail-panel");
+      panel.innerHTML = `
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3 py-1 rounded-lg bg-navy-900 text-amber-400 font-mono font-bold text-sm">
+                ${pkg.code}
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold border ${m.statusColor}">
+                ${m.statusLabel} · SPI ${spiLabel}
+              </span>
+              ${!isPackageEditingUnlocked ? `
+                <button type="button" onclick="openPasswordModal('unlock')" class="text-xs font-semibold text-amber-700 hover:underline cursor-pointer">
+                  <i class="fa-solid fa-lock mr-1"></i>Unlock to edit
+                </button>
+              ` : ""}
+            </div>
+
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+              ${pkg.title}
+            </h3>
+
+            <!-- Editable Schedule & % Inputs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/90">
+                <label for="pkg-start-date" class="block text-[11px] font-mono uppercase tracking-wider text-slate-500">Start Date</label>
+                <input id="pkg-start-date" type="date" ${disabledAttr} value="${pkg.startDate || ""}"
+                  onchange="updatePackageField('${pkgKey}', 'startDate', this.value)"
+                  class="mt-1.5 w-full px-2.5 py-1.5 rounded-lg border font-mono text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 ${inputStateClass}" />
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/90">
+                <label for="pkg-end-date" class="block text-[11px] font-mono uppercase tracking-wider text-slate-500">Target End Date</label>
+                <input id="pkg-end-date" type="date" ${disabledAttr} value="${pkg.endDate || ""}"
+                  onchange="updatePackageField('${pkgKey}', 'endDate', this.value)"
+                  class="mt-1.5 w-full px-2.5 py-1.5 rounded-lg border font-mono text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 ${inputStateClass}" />
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/90">
+                <label for="pkg-planned-pct" class="block text-[11px] font-mono uppercase tracking-wider text-sky-700">Planned Progress (%)</label>
+                <input id="pkg-planned-pct" type="number" step="0.01" min="0" max="100" ${disabledAttr} value="${m.planned}"
+                  onchange="updatePackageField('${pkgKey}', 'plannedPct', this.value)"
+                  class="mt-1.5 w-full px-2.5 py-1.5 rounded-lg border font-mono text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500 ${inputStateClass}" />
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/90">
+                <label for="pkg-actual-pct" class="block text-[11px] font-mono uppercase tracking-wider text-emerald-700">Actual Progress (%)</label>
+                <input id="pkg-actual-pct" type="number" step="0.01" min="0" max="100" ${disabledAttr} value="${m.actual}"
+                  onchange="updatePackageField('${pkgKey}', 'actualPct', this.value)"
+                  class="mt-1.5 w-full px-2.5 py-1.5 rounded-lg border font-mono text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500 ${inputStateClass}" />
+              </div>
+            </div>
+
+            <!-- Auto-Computed Variance Readouts -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-navy-950 text-white rounded-xl p-3.5 border border-slate-800">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Variance (%)</div>
+                <div class="font-display font-bold text-xl mt-1 ${m.variancePct < 0 ? "text-rose-400" : (m.variancePct > 0 ? "text-sky-400" : "text-emerald-400")}">
+                  ${varSign}${m.variancePct.toFixed(2)}%
+                </div>
+                <div class="text-[10px] font-mono text-slate-400 mt-0.5">Actual − Planned</div>
+              </div>
+              <div class="bg-navy-950 text-white rounded-xl p-3.5 border border-slate-800">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Variance (Days)</div>
+                <div class="font-display font-bold text-xl mt-1 ${m.varianceDays !== null && m.varianceDays < 0 ? "text-rose-400" : (m.varianceDays !== null && m.varianceDays > 0 ? "text-sky-400" : "text-emerald-400")}">
+                  ${daysLabel}
+                </div>
+                <div class="text-[10px] font-mono text-slate-400 mt-0.5">Duration: ${durationLabel}</div>
+              </div>
+              <div class="bg-navy-950 text-white rounded-xl p-3.5 border border-slate-800">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">SPI Ratio</div>
+                <div class="font-display font-bold text-xl mt-1 text-amber-400">${spiLabel}</div>
+                <div class="text-[10px] font-mono text-slate-400 mt-0.5">Target ≥ 1.00</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Planned vs Actual S-Curve -->
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-xl p-4 sm:p-5 border border-slate-800 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400">
+                <i class="fa-solid fa-chart-line mr-1.5"></i>Planned vs. Actual S-Curve
+              </span>
+              <div class="flex items-center gap-3 text-[11px] font-mono">
+                <span class="inline-flex items-center gap-1.5 text-sky-300">
+                  <span class="w-3 h-0.5 bg-sky-400 inline-block"></span>Planned ${m.planned}%
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-emerald-300">
+                  <span class="w-3 h-0.5 bg-emerald-400 inline-block"></span>Actual ${m.actual}%
+                </span>
+              </div>
+            </div>
+
+            <div class="rounded-lg overflow-hidden bg-navy-950 border border-slate-800 p-2">
+              ${buildSCurveSvg(pkg, m)}
+            </div>
+
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Day variance uses linear duration scaling <span class="font-mono text-slate-300">(Variance % ÷ 100) × Duration</span>. Edits are saved automatically in this browser.
+            </p>
+          </div>
+        </div>
+      `;
+    }
 
     let submittalLogs = [
       { ref: "PECC-MPI-Northstar-CP09A-RFA-STR-085", pkg: "CP09A", type: "RFA", discipline: "STR", title: "Production & Packing Building Slab Reinforcement Layout (Rev 085A)", date: "2026-12-16", status: "Under Review" },
@@ -903,116 +1417,6 @@
 
     function closeAerialModal() {
       document.getElementById("aerial-modal").classList.add("hidden");
-    }
-
-    function renderPackageCardsGrid() {
-      const grid = document.getElementById("package-cards-grid");
-      grid.innerHTML = Object.keys(constructionPackages).map(key => {
-        const pkg = constructionPackages[key];
-        return `
-          <div onclick="selectPackage('${key}')" class="cursor-pointer bg-white hover:border-amber-500 border border-slate-200 rounded-xl p-4 transition shadow-xs flex flex-col justify-between gap-3">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono font-bold text-xs text-navy-900">${pkg.code}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${pkg.statusColor}">${pkg.progress}</span>
-              </div>
-              <p class="text-xs font-semibold text-slate-800 mt-2 line-clamp-2">${pkg.title}</p>
-            </div>
-            <div class="space-y-1.5">
-              <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                <div class="h-full rounded-full bg-amber-500" style="width: ${pkg.progressNum}%"></div>
-              </div>
-              <p class="text-[11px] text-slate-500 font-mono">Started: ${pkg.dateStarted}</p>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function selectPackage(pkgKey) {
-      const pkg = constructionPackages[pkgKey];
-      if (!pkg) return;
-
-      document.querySelectorAll(".pkg-tab").forEach(tab => {
-        tab.classList.remove("bg-navy-900", "text-white", "shadow");
-        tab.classList.add("text-slate-700");
-      });
-      const activeTab = document.getElementById(`tab-${pkgKey}`);
-      if (activeTab) {
-        activeTab.classList.remove("text-slate-700");
-        activeTab.classList.add("bg-navy-900", "text-white", "shadow");
-      }
-
-      const photoSrc = formatImageUrl(pkg.photo);
-      const panel = document.getElementById("package-detail-panel");
-      panel.innerHTML = `
-        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-7 space-y-5">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="px-3 py-1 rounded-lg bg-navy-900 text-amber-400 font-mono font-bold text-sm">
-                ${pkg.code}
-              </span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold border ${pkg.statusColor}">
-                % Progress (To-date): ${pkg.progress}
-              </span>
-            </div>
-
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
-              ${pkg.title}
-            </h3>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
-                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Date Started</div>
-                <div class="text-sm font-bold text-slate-900 mt-1">${pkg.dateStarted}</div>
-              </div>
-              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
-                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Target Completion</div>
-                <div class="text-sm font-bold text-slate-900 mt-1">${pkg.targetCompletion}</div>
-              </div>
-              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
-                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Duration</div>
-                <div class="text-sm font-bold text-slate-900 mt-1">${pkg.duration}</div>
-              </div>
-              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
-                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500">% Progress (To-date)</div>
-                <div class="text-sm font-bold text-emerald-700 mt-1">${pkg.progress}</div>
-              </div>
-            </div>
-
-            <div class="space-y-1.5 pt-1">
-              <div class="flex items-center justify-between text-xs font-mono text-slate-600">
-                <span>Overall Completion Progress</span>
-                <span class="font-bold text-slate-900">${pkg.progress}</span>
-              </div>
-              <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
-                <div class="h-full rounded-full bg-amber-500 transition-all duration-500" style="width: ${pkg.progressNum}%"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Photo Template -->
-          <div class="lg:col-span-5 bg-slate-900 text-white rounded-xl p-4 border border-slate-800 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono uppercase tracking-wider text-amber-400">
-                <i class="fa-solid fa-camera mr-1.5"></i>Package Site Photo
-              </span>
-              <span class="text-[10px] font-mono text-slate-400">${pkg.code}</span>
-            </div>
-            <div class="aspect-video w-full rounded-lg overflow-hidden bg-navy-950 border border-slate-700/80">
-              <img
-                src="${photoSrc}"
-                alt="${pkg.code} Site Photo"
-                onerror="this.src='https://placehold.co/800x520/0b1426/f59e0b?text=Photo+Template'"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <p class="text-[11px] text-slate-400">
-              ${pkg.photoCaption}
-            </p>
-          </div>
-        </div>
-      `;
     }
 
     function setBadgeStyle(elId, stateText, mode = "preview") {
@@ -1534,11 +1938,16 @@
       if (e.target.id === "aerial-modal") closeAerialModal();
     });
 
+    document.getElementById("pkg-auth-modal").addEventListener("click", (e) => {
+      if (e.target.id === "pkg-auth-modal") closePasswordModal();
+    });
+
     window.addEventListener("DOMContentLoaded", () => {
       updateHeaderClock();
       setInterval(updateHeaderClock, 1000);
       refreshMabalacatHeaderWeather();
       renderAerialGallery("all");
+      syncPackageAuthUi();
       renderPackageCardsGrid();
       selectPackage("CP01");
       renderSubmittalKpis();
