@@ -145,7 +145,7 @@
                 03:56:00 PM
               </div>
               <div id="header-live-date" class="text-[9px] font-mono text-amber-400 whitespace-nowrap">
-                Thu, Dec 17, 2026
+                Mon, Dec 21, 2026
               </div>
             </div>
           </div>
@@ -315,7 +315,7 @@
           <div>
             <div class="flex items-center gap-2 text-xs font-mono font-semibold text-amber-600 uppercase tracking-wider">
               <i class="fa-solid fa-diagram-project"></i>
-              <span>Work Breakdown, Variance &amp; S-Curve Controls</span>
+              <span>Work Breakdown, Tue–Mon Weekly Cutoff &amp; S-Curve Controls</span>
               <span id="pkg-lock-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold">
                 <i class="fa-solid fa-lock mr-1"></i>Locked
               </span>
@@ -324,7 +324,7 @@
               Construction Packages Breakdown
             </h2>
             <p class="text-sm text-slate-600 mt-1">
-              Unlock with password to edit Planned %, Actual %, Start Date, and Target End Date. Variance (% &amp; days) and the Planned vs. Actual S-curve update automatically.
+              Unlock with password to log weekly Tuesday-to-Monday cutoffs (Planned % &amp; Actual %) and edit schedule dates. Variance (% &amp; days), SPI, and the S-curve update automatically.
             </p>
           </div>
 
@@ -590,7 +590,8 @@
   <script>
     const DEFAULT_SUBMITTAL_API_URL = "https://script.google.com/macros/s/AKfycbxr3w-9t4bhe-3ed77Tl0KMNueqlr6T-TI762RambfStGXBEIMP-UzgBDY64FYt9-F3/exec";
     const DEFAULT_WAREHOUSE_API_URL = "https://script.google.com/macros/s/AKfycbxlZI574JijJK9VDFBwrpX6nr2_GQCjfn83Xeg-99Y4VKmPOs_BJwZhlzwKPO5MSr-PYw/exec";
-    const PACKAGE_STORAGE_KEY = "pecc_northstar_pkg_schedules_v1";
+    const DEFAULT_PACKAGES_API_URL = "https://script.google.com/macros/s/AKfycbwdmWGrBIcSI8Htg8RqLBKk02O6n1md_H2utxEakIQ7yCHUm8DNguzEyzFwkesY8fNBsw/exec";
+    const PACKAGE_STORAGE_KEY = "pecc_northstar_pkg_schedules_v2";
     const PACKAGE_AUTH_KEY = "pecc_northstar_pkg_auth_v1";
     const DEFAULT_PKG_PASSWORD = "PECC2026";
 
@@ -604,7 +605,6 @@
         const digest = await window.crypto.subtle.digest("SHA-256", buf);
         return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
       }
-      // Fallback for non-HTTPS local previews
       let h = 2166136261;
       for (let i = 0; i < str.length; i++) {
         h ^= str.charCodeAt(i);
@@ -883,6 +883,18 @@
       }
     ];
 
+    function getTuesdayMondayWindow(refDate = new Date()) {
+      const d = new Date(Date.UTC(refDate.getFullYear(), refDate.getMonth(), refDate.getDate()));
+      const day = d.getUTCDay(); // 0=Sun, 1=Mon, 2=Tue, ... 6=Sat
+      const diffToTuesday = day >= 2 ? day - 2 : day + 5;
+      const start = new Date(d);
+      start.setUTCDate(d.getUTCDate() - diffToTuesday);
+      const end = new Date(start);
+      end.setUTCDate(start.getUTCDate() + 6);
+      const toIso = (dt) => dt.toISOString().slice(0, 10);
+      return { weekStart: toIso(start), weekEnd: toIso(end) };
+    }
+
     const DEFAULT_PACKAGES = {
       "CP01": {
         code: "CP01",
@@ -890,7 +902,11 @@
         startDate: "2025-01-03",
         endDate: "2025-12-16",
         plannedPct: 100.0,
-        actualPct: 98.0
+        actualPct: 98.0,
+        weeklyLog: [
+          { weekStart: "2026-12-08", weekEnd: "2026-12-14", planned: 100.0, actual: 97.4 },
+          { weekStart: "2026-12-15", weekEnd: "2026-12-21", planned: 100.0, actual: 98.0 }
+        ]
       },
       "CP02": {
         code: "CP02",
@@ -898,7 +914,11 @@
         startDate: "2025-03-10",
         endDate: "2027-01-16",
         plannedPct: 94.5,
-        actualPct: 96.04
+        actualPct: 96.04,
+        weeklyLog: [
+          { weekStart: "2026-12-08", weekEnd: "2026-12-14", planned: 93.0, actual: 94.8 },
+          { weekStart: "2026-12-15", weekEnd: "2026-12-21", planned: 94.5, actual: 96.04 }
+        ]
       },
       "CP02-ADD": {
         code: "CP02 Additional Works",
@@ -906,7 +926,11 @@
         startDate: "2026-07-25",
         endDate: "2026-12-24",
         plannedPct: 72.0,
-        actualPct: 64.85
+        actualPct: 64.85,
+        weeklyLog: [
+          { weekStart: "2026-12-08", weekEnd: "2026-12-14", planned: 67.0, actual: 61.2 },
+          { weekStart: "2026-12-15", weekEnd: "2026-12-21", planned: 72.0, actual: 64.85 }
+        ]
       },
       "CP09A": {
         code: "CP09A",
@@ -914,7 +938,11 @@
         startDate: "2026-10-21",
         endDate: "2027-02-28",
         plannedPct: 68.5,
-        actualPct: 63.18
+        actualPct: 63.18,
+        weeklyLog: [
+          { weekStart: "2026-12-08", weekEnd: "2026-12-14", planned: 64.0, actual: 59.5 },
+          { weekStart: "2026-12-15", weekEnd: "2026-12-21", planned: 68.5, actual: 63.18 }
+        ]
       },
       "CP05": {
         code: "CP05",
@@ -922,7 +950,11 @@
         startDate: "2025-07-10",
         endDate: "2026-12-31",
         plannedPct: 96.0,
-        actualPct: 95.0
+        actualPct: 95.0,
+        weeklyLog: [
+          { weekStart: "2026-12-08", weekEnd: "2026-12-14", planned: 94.5, actual: 93.8 },
+          { weekStart: "2026-12-15", weekEnd: "2026-12-21", planned: 96.0, actual: 95.0 }
+        ]
       },
       "CP06": {
         code: "CP06",
@@ -930,7 +962,11 @@
         startDate: "2025-07-10",
         endDate: "2026-12-31",
         plannedPct: 93.0,
-        actualPct: 91.14
+        actualPct: 91.14,
+        weeklyLog: [
+          { weekStart: "2026-12-08", weekEnd: "2026-12-14", planned: 91.0, actual: 89.2 },
+          { weekStart: "2026-12-15", weekEnd: "2026-12-21", planned: 93.0, actual: 91.14 }
+        ]
       },
       "CP13A": {
         code: "CP13A",
@@ -938,7 +974,11 @@
         startDate: "2026-08-10",
         endDate: "2027-03-15",
         plannedPct: 35.0,
-        actualPct: 27.32
+        actualPct: 27.32,
+        weeklyLog: [
+          { weekStart: "2026-12-08", weekEnd: "2026-12-14", planned: 31.0, actual: 24.5 },
+          { weekStart: "2026-12-15", weekEnd: "2026-12-21", planned: 35.0, actual: 27.32 }
+        ]
       },
       "CP13B": {
         code: "CP13B",
@@ -946,7 +986,11 @@
         startDate: "2026-10-20",
         endDate: "2027-04-15",
         plannedPct: 18.0,
-        actualPct: 10.32
+        actualPct: 10.32,
+        weeklyLog: [
+          { weekStart: "2026-12-08", weekEnd: "2026-12-14", planned: 14.5, actual: 8.6 },
+          { weekStart: "2026-12-15", weekEnd: "2026-12-21", planned: 18.0, actual: 10.32 }
+        ]
       }
     };
 
@@ -1032,55 +1076,187 @@
       return { planned, actual, variancePct, spi, durationDays, varianceDays, statusLabel, statusColor };
     }
 
-    function sCurveValue(t, finalPct) {
-      const clampedT = Math.max(0, Math.min(1, t));
-      const k = 7.5;
-      const raw = 1 / (1 + Math.exp(-k * (clampedT - 0.5)));
-      const minV = 1 / (1 + Math.exp(k * 0.5));
-      const maxV = 1 / (1 + Math.exp(-k * 0.5));
-      const norm = (raw - minV) / (maxV - minV);
-      return Number((norm * finalPct).toFixed(2));
+
+    async function syncLivePackages(notify = false) {
+      if (!DEFAULT_PACKAGES_API_URL) return;
+      try {
+        const res = await fetch(`${DEFAULT_PACKAGES_API_URL}?action=getPackages&_t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.ok && data.packages) {
+          constructionPackages = data.packages;
+          savePackages();
+          renderPackageCardsGrid();
+          selectPackage(activePackageKey);
+          if (notify) showToast("Construction packages synced from Google Sheets.", "success");
+        }
+      } catch (err) {
+        if (notify) showToast(`Package sync failed (${err.message}).`, "amber");
+      }
+    }
+
+    async function pushPackagesUpdate(payload) {
+      if (!DEFAULT_PACKAGES_API_URL) return;
+      try {
+        const res = await fetch(DEFAULT_PACKAGES_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data && data.ok && data.packages) {
+          constructionPackages = data.packages;
+          savePackages();
+          renderPackageCardsGrid();
+          selectPackage(activePackageKey);
+        }
+      } catch (_) {}
+    }
+
+    function saveWeeklyCutoff(pkgKey) {
+      if (!isPackageEditingUnlocked) {
+        openPasswordModal("unlock");
+        return;
+      }
+      const pkg = constructionPackages[pkgKey];
+      if (!pkg) return;
+
+      const win = getTuesdayMondayWindow();
+      const plannedInput = document.getElementById("pkg-week-planned");
+      const actualInput = document.getElementById("pkg-week-actual");
+      const weekEndInput = document.getElementById("pkg-week-end");
+
+      const endDateStr = weekEndInput && weekEndInput.value ? weekEndInput.value : win.weekEnd;
+      const endD = parseIsoDate(endDateStr);
+      const startD = endD ? new Date(endD.getTime() - 6 * 86400000) : null;
+      const startDateStr = startD ? startD.toISOString().slice(0, 10) : win.weekStart;
+
+      const plannedVal = clampPct(plannedInput ? plannedInput.value : pkg.plannedPct);
+      const actualVal = clampPct(actualInput ? actualInput.value : pkg.actualPct);
+
+      if (!Array.isArray(pkg.weeklyLog)) pkg.weeklyLog = [];
+      const existingIdx = pkg.weeklyLog.findIndex(w => w.weekEnd === endDateStr);
+      const entry = { weekStart: startDateStr, weekEnd: endDateStr, planned: plannedVal, actual: actualVal };
+
+      if (existingIdx >= 0) {
+        pkg.weeklyLog[existingIdx] = entry;
+      } else {
+        pkg.weeklyLog.push(entry);
+      }
+
+      pkg.weeklyLog.sort((a, b) => a.weekEnd.localeCompare(b.weekEnd));
+      const latest = pkg.weeklyLog[pkg.weeklyLog.length - 1];
+      pkg.plannedPct = latest.planned;
+      pkg.actualPct = latest.actual;
+
+      savePackages();
+      renderPackageCardsGrid();
+      selectPackage(pkgKey);
+      pushPackagesUpdate({ action: "saveWeeklyCutoff", pkgKey, entry });
+      showToast(`Saved ${pkg.code} cutoff (${formatShortDate(startDateStr)} – ${formatShortDate(endDateStr)}).`, "success");
+    }
+
+    function deleteWeeklyCutoff(pkgKey, weekEnd) {
+      if (!isPackageEditingUnlocked) {
+        openPasswordModal("unlock");
+        return;
+      }
+      const pkg = constructionPackages[pkgKey];
+      if (!pkg || !Array.isArray(pkg.weeklyLog)) return;
+      pkg.weeklyLog = pkg.weeklyLog.filter(w => w.weekEnd !== weekEnd);
+      if (pkg.weeklyLog.length > 0) {
+        const latest = pkg.weeklyLog[pkg.weeklyLog.length - 1];
+        pkg.plannedPct = latest.planned;
+        pkg.actualPct = latest.actual;
+      }
+      savePackages();
+      renderPackageCardsGrid();
+      selectPackage(pkgKey);
+      pushPackagesUpdate({ action: "deleteWeeklyCutoff", pkgKey, weekEnd });
+      showToast(`Removed cutoff ending ${weekEnd}.`, "info");
+    }
+
+    function importWeeklyCutoffs(pkgKey) {
+      if (!isPackageEditingUnlocked) {
+        openPasswordModal("unlock");
+        return;
+      }
+      const pkg = constructionPackages[pkgKey];
+      const box = document.getElementById("pkg-bulk-import");
+      if (!pkg || !box || !box.value.trim()) {
+        showToast("Paste at least one row (YYYY-MM-DD, Planned %, Actual %).", "amber");
+        return;
+      }
+
+      if (!Array.isArray(pkg.weeklyLog)) pkg.weeklyLog = [];
+      const lines = box.value.trim().split(/\r?\n/);
+      let count = 0;
+      const importedEntries = [];
+
+      lines.forEach(line => {
+        const parts = line.split(/[,\t]+/).map(s => s.trim()).filter(Boolean);
+        if (parts.length < 3) return;
+        const endD = parseIsoDate(parts[0]);
+        if (!endD) return;
+        const startD = new Date(endD.getTime() - 6 * 86400000);
+        const entry = {
+          weekStart: startD.toISOString().slice(0, 10),
+          weekEnd: endD.toISOString().slice(0, 10),
+          planned: clampPct(parts[1]),
+          actual: clampPct(parts[2])
+        };
+        const idx = pkg.weeklyLog.findIndex(w => w.weekEnd === entry.weekEnd);
+        if (idx >= 0) pkg.weeklyLog[idx] = entry;
+        else pkg.weeklyLog.push(entry);
+        importedEntries.push(entry);
+        count++;
+      });
+
+      if (count === 0) {
+        showToast("No valid rows found. Use: YYYY-MM-DD, Planned %, Actual %", "amber");
+        return;
+      }
+
+      pkg.weeklyLog.sort((a, b) => a.weekEnd.localeCompare(b.weekEnd));
+      const latest = pkg.weeklyLog[pkg.weeklyLog.length - 1];
+      pkg.plannedPct = latest.planned;
+      pkg.actualPct = latest.actual;
+
+      savePackages();
+      renderPackageCardsGrid();
+      selectPackage(pkgKey);
+      pushPackagesUpdate({ action: "importWeeklyCutoffs", pkgKey, entries: importedEntries });
+      showToast(`Imported ${count} weekly cutoff(s) for ${pkg.code}.`, "success");
     }
 
     function buildSCurveSvg(pkg, metrics) {
       const width = 560;
-      const height = 270;
+      const height = 240;
       const padL = 44;
       const padR = 18;
       const padT = 18;
-      const padB = 36;
+      const padB = 34;
       const plotW = width - padL - padR;
       const plotH = height - padT - padB;
 
-      const pointsCount = 11;
-      const plannedPts = [];
-      const actualPts = [];
+      const logs = Array.isArray(pkg.weeklyLog) ? [...pkg.weeklyLog].sort((a, b) => a.weekEnd.localeCompare(b.weekEnd)) : [];
+      const series = [
+        { label: "Start", planned: 0, actual: 0 },
+        ...logs.map(w => ({ label: w.weekEnd.slice(5), planned: clampPct(w.planned), actual: clampPct(w.actual) }))
+      ];
 
-      const startD = parseIsoDate(pkg.startDate);
-      const endD = parseIsoDate(pkg.endDate);
-      const nowUtc = new Date();
-      const todayUtc = new Date(Date.UTC(nowUtc.getFullYear(), nowUtc.getMonth(), nowUtc.getDate()));
-      let elapsedT = 0.75;
-      if (startD && endD && endD > startD) {
-        elapsedT = Math.max(0.1, Math.min(1, (todayUtc - startD) / (endD - startD)));
-      }
+      const n = Math.max(2, series.length);
+      const plannedPts = series.map((pt, i) => {
+        const x = padL + (i / (n - 1)) * plotW;
+        const y = padT + plotH - (pt.planned / 100) * plotH;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+      const actualPts = series.map((pt, i) => {
+        const x = padL + (i / (n - 1)) * plotW;
+        const y = padT + plotH - (pt.actual / 100) * plotH;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
 
-      for (let i = 0; i < pointsCount; i++) {
-        const t = i / (pointsCount - 1);
-        const x = padL + t * plotW;
-
-        const pVal = sCurveValue(t, metrics.planned);
-        const py = padT + plotH - (pVal / 100) * plotH;
-        plannedPts.push(`${x.toFixed(1)},${py.toFixed(1)}`);
-
-        const at = t * elapsedT;
-        const aVal = i === pointsCount - 1 ? metrics.actual : sCurveValue(at / elapsedT, metrics.actual);
-        const ay = padT + plotH - (aVal / 100) * plotH;
-        actualPts.push(`${x.toFixed(1)},${ay.toFixed(1)}`);
-      }
-
-      const gridTicks = [0, 25, 50, 75, 100];
-      const gridLines = gridTicks.map(tick => {
+      const gridLines = [0, 25, 50, 75, 100].map(tick => {
         const y = padT + plotH - (tick / 100) * plotH;
         return `
           <line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="#334155" stroke-dasharray="3 3" stroke-width="1" />
@@ -1088,20 +1264,39 @@
         `;
       }).join("");
 
-      const lastPlannedCoord = plannedPts[plannedPts.length - 1].split(",");
-      const lastActualCoord = actualPts[actualPts.length - 1].split(",");
       const actualColor = metrics.variancePct < -5 ? "#fb7185" : (metrics.variancePct < 0 ? "#fbbf24" : "#34d399");
+      const maxLabels = 7;
+      const step = Math.max(1, Math.ceil((n - 1) / (maxLabels - 1)));
+      const xLabels = series.map((pt, i) => {
+        const isFirst = i === 0;
+        const isLast = i === n - 1;
+        if (!isFirst && !isLast && i % step !== 0) return "";
+        if (!isFirst && !isLast && (n - 1 - i) < Math.ceil(step * 0.5)) return "";
+        const x = padL + (i / (n - 1)) * plotW;
+        return `<text x="${x.toFixed(1)}" y="${height - 10}" text-anchor="${isFirst ? "start" : (isLast ? "end" : "middle")}" fill="#cbd5e1" font-size="9.5" font-family="JetBrains Mono, monospace">${pt.label}</text>`;
+      }).join("");
+
+      const dotRPlan = n > 20 ? 2.2 : 3.5;
+      const dotRAct = n > 20 ? 2.6 : 4;
+      const dots = series.slice(1).map((pt, idx) => {
+        const i = idx + 1;
+        const x = padL + (i / (n - 1)) * plotW;
+        const py = padT + plotH - (pt.planned / 100) * plotH;
+        const ay = padT + plotH - (pt.actual / 100) * plotH;
+        return `
+          <circle cx="${x.toFixed(1)}" cy="${py.toFixed(1)}" r="${dotRPlan}" fill="#38bdf8" stroke="#0b1426" stroke-width="1" />
+          <circle cx="${x.toFixed(1)}" cy="${ay.toFixed(1)}" r="${dotRAct}" fill="${actualColor}" stroke="#0b1426" stroke-width="1" />
+        `;
+      }).join("");
 
       return `
-        <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto block" role="img" aria-label="Planned vs Actual S-Curve for ${pkg.code}">
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto block" role="img" aria-label="Weekly Cutoff S-Curve for ${pkg.code}">
           <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#070d19" rx="6" />
           ${gridLines}
           <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4" points="${plannedPts.join(" ")}" />
           <polyline fill="none" stroke="${actualColor}" stroke-width="3" points="${actualPts.join(" ")}" />
-          <circle cx="${lastPlannedCoord[0]}" cy="${lastPlannedCoord[1]}" r="4.5" fill="#38bdf8" stroke="#0b1426" stroke-width="1.5" />
-          <circle cx="${lastActualCoord[0]}" cy="${lastActualCoord[1]}" r="5" fill="${actualColor}" stroke="#0b1426" stroke-width="1.5" />
-          <text x="${padL}" y="${height - 10}" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono, monospace">${formatShortDate(pkg.startDate)}</text>
-          <text x="${width - padR}" y="${height - 10}" text-anchor="end" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono, monospace">${formatShortDate(pkg.endDate)}</text>
+          ${dots}
+          ${xLabels}
         </svg>
       `;
     }
@@ -1114,10 +1309,9 @@
       const pkg = constructionPackages[pkgKey];
       if (!pkg) return;
 
-      if (field === "plannedPct" || field === "actualPct") {
-        pkg[field] = clampPct(rawValue);
-      } else if (field === "startDate" || field === "endDate") {
+      if (field === "startDate" || field === "endDate") {
         pkg[field] = rawValue;
+        pushPackagesUpdate({ action: "savePackageDates", pkgKey, [field]: rawValue });
       }
 
       savePackages();
@@ -1134,7 +1328,7 @@
       constructionPackages = cloneDefaultPackages();
       renderPackageCardsGrid();
       selectPackage(activePackageKey);
-      showToast("Construction package schedules & percentages reset to defaults.", "info");
+      showToast("Construction package schedules & weekly logs reset to defaults.", "info");
     }
 
     function renderPackageCardsGrid() {
@@ -1185,6 +1379,7 @@
       }
 
       const m = computePackageMetrics(pkg);
+      const curWin = getTuesdayMondayWindow();
       const varSign = m.variancePct > 0 ? "+" : "";
       const daysLabel = m.varianceDays === null
         ? "Set valid dates"
@@ -1195,6 +1390,20 @@
       const inputStateClass = isPackageEditingUnlocked
         ? "border-slate-300 bg-white text-slate-900"
         : "border-slate-200 bg-slate-100 text-slate-600 cursor-not-allowed";
+
+      const recentRows = (Array.isArray(pkg.weeklyLog) ? [...pkg.weeklyLog] : [])
+        .sort((a, b) => b.weekEnd.localeCompare(a.weekEnd))
+        .slice(0, 4)
+        .map(w => `
+          <tr class="border-t border-slate-800 text-[11px] font-mono">
+            <td class="py-1.5 pr-2 text-slate-300">${w.weekStart} → ${w.weekEnd}</td>
+            <td class="py-1.5 px-2 text-sky-300">${Number(w.planned).toFixed(2)}%</td>
+            <td class="py-1.5 px-2 text-emerald-300">${Number(w.actual).toFixed(2)}%</td>
+            <td class="py-1.5 pl-2 text-right">
+              ${isPackageEditingUnlocked ? `<button type="button" onclick="deleteWeeklyCutoff('${pkgKey}','${w.weekEnd}')" class="text-rose-400 hover:underline cursor-pointer">Del</button>` : ""}
+            </td>
+          </tr>
+        `).join("");
 
       const panel = document.getElementById("package-detail-panel");
       panel.innerHTML = `
@@ -1218,7 +1427,7 @@
               ${pkg.title}
             </h3>
 
-            <!-- Editable Schedule & % Inputs -->
+            <!-- Editable Schedule Dates -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/90">
                 <label for="pkg-start-date" class="block text-[11px] font-mono uppercase tracking-wider text-slate-500">Start Date</label>
@@ -1232,18 +1441,54 @@
                   onchange="updatePackageField('${pkgKey}', 'endDate', this.value)"
                   class="mt-1.5 w-full px-2.5 py-1.5 rounded-lg border font-mono text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 ${inputStateClass}" />
               </div>
-              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/90">
-                <label for="pkg-planned-pct" class="block text-[11px] font-mono uppercase tracking-wider text-sky-700">Planned Progress (%)</label>
-                <input id="pkg-planned-pct" type="number" step="0.01" min="0" max="100" ${disabledAttr} value="${m.planned}"
-                  onchange="updatePackageField('${pkgKey}', 'plannedPct', this.value)"
-                  class="mt-1.5 w-full px-2.5 py-1.5 rounded-lg border font-mono text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500 ${inputStateClass}" />
+            </div>
+
+            <!-- Current Week Cutoff (Tue -> Mon) Logger -->
+            <div class="bg-amber-50/70 rounded-xl p-3.5 border border-amber-200 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800">
+                  <i class="fa-solid fa-calendar-week mr-1"></i>Current Week Cutoff (Tue → Mon)
+                </span>
+                <span class="text-[10px] font-mono text-amber-700">${formatShortDate(curWin.weekStart)} – ${formatShortDate(curWin.weekEnd)}</span>
               </div>
-              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/90">
-                <label for="pkg-actual-pct" class="block text-[11px] font-mono uppercase tracking-wider text-emerald-700">Actual Progress (%)</label>
-                <input id="pkg-actual-pct" type="number" step="0.01" min="0" max="100" ${disabledAttr} value="${m.actual}"
-                  onchange="updatePackageField('${pkgKey}', 'actualPct', this.value)"
-                  class="mt-1.5 w-full px-2.5 py-1.5 rounded-lg border font-mono text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500 ${inputStateClass}" />
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div>
+                  <label for="pkg-week-end" class="block text-[10px] font-mono text-slate-500 mb-0.5">Monday Cutoff</label>
+                  <input id="pkg-week-end" type="date" ${disabledAttr} value="${curWin.weekEnd}"
+                    class="w-full px-2.5 py-1.5 rounded-lg border font-mono text-xs ${inputStateClass}" />
+                </div>
+                <div>
+                  <label for="pkg-week-planned" class="block text-[10px] font-mono text-sky-700 mb-0.5">Planned %</label>
+                  <input id="pkg-week-planned" type="number" step="0.01" min="0" max="100" ${disabledAttr} value="${m.planned}"
+                    class="w-full px-2.5 py-1.5 rounded-lg border font-mono text-xs font-semibold ${inputStateClass}" />
+                </div>
+                <div>
+                  <label for="pkg-week-actual" class="block text-[10px] font-mono text-emerald-700 mb-0.5">Actual %</label>
+                  <input id="pkg-week-actual" type="number" step="0.01" min="0" max="100" ${disabledAttr} value="${m.actual}"
+                    class="w-full px-2.5 py-1.5 rounded-lg border font-mono text-xs font-semibold ${inputStateClass}" />
+                </div>
               </div>
+              <button type="button" ${disabledAttr} onclick="saveWeeklyCutoff('${pkgKey}')"
+                class="w-full sm:w-auto px-3.5 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 disabled:opacity-40 text-white text-xs font-semibold cursor-pointer">
+                <i class="fa-solid fa-floppy-disk text-amber-400 mr-1.5"></i>Save Week Cutoff
+              </button>
+            </div>
+
+            <!-- Bulk Paste / CSV Import for Previous Cutoffs -->
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="pkg-bulk-import" class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-700">
+                  <i class="fa-solid fa-file-import text-amber-600 mr-1"></i>Bulk Paste Previous Cutoffs (Excel / CSV)
+                </label>
+                <span class="text-[10px] font-mono text-slate-500">YYYY-MM-DD, Planned %, Actual %</span>
+              </div>
+              <textarea id="pkg-bulk-import" rows="3" ${disabledAttr}
+                placeholder="2026-11-23, 58.5, 53.2&#10;2026-11-30, 64.0, 59.5&#10;2026-12-07, 68.5, 63.18"
+                class="w-full px-2.5 py-2 rounded-lg border font-mono text-[11px] leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500 ${inputStateClass}"></textarea>
+              <button type="button" ${disabledAttr} onclick="importWeeklyCutoffs('${pkgKey}')"
+                class="w-full sm:w-auto px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 disabled:opacity-40 text-slate-800 border border-slate-300 text-xs font-semibold cursor-pointer">
+                <i class="fa-solid fa-upload text-amber-600 mr-1.5"></i>Import Cutoffs
+              </button>
             </div>
 
             <!-- Auto-Computed Variance Readouts -->
@@ -1270,7 +1515,7 @@
             </div>
           </div>
 
-          <!-- Right: Planned vs Actual S-Curve -->
+          <!-- Right: Planned vs Actual S-Curve + Recent Cutoffs -->
           <div class="lg:col-span-6 bg-slate-900 text-white rounded-xl p-4 sm:p-5 border border-slate-800 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-mono uppercase tracking-wider text-amber-400">
@@ -1290,9 +1535,22 @@
               ${buildSCurveSvg(pkg, m)}
             </div>
 
-            <p class="text-[11px] text-slate-400 leading-relaxed">
-              Day variance uses linear duration scaling <span class="font-mono text-slate-300">(Variance % ÷ 100) × Duration</span>. Edits are saved automatically in this browser.
-            </p>
+            <div class="pt-1">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Recent Tue → Mon Cutoffs</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="text-[10px] font-mono uppercase text-slate-500">
+                      <th class="pb-1 pr-2">Cutoff Window</th>
+                      <th class="pb-1 px-2">Planned</th>
+                      <th class="pb-1 px-2">Actual</th>
+                      <th class="pb-1 pl-2"></th>
+                    </tr>
+                  </thead>
+                  <tbody>${recentRows || '<tr><td colspan="4" class="py-2 text-xs text-slate-500">No weekly cutoffs logged yet.</td></tr>'}</tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
       `;
@@ -1950,6 +2208,7 @@
       syncPackageAuthUi();
       renderPackageCardsGrid();
       selectPackage("CP01");
+      syncLivePackages(false);
       renderSubmittalKpis();
       renderSubmittalTable();
       syncLiveSubmittals(false);
